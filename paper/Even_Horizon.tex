@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{135D66}
+\hypersetup{colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Research note \quad 19 December 2026}\cfoot{\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par{\bfseries\color{ink}#1}\par}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+{\LARGE\bfseries Strict monotonicity of the even cutoffs\\[4pt] for stopping near a random walk's maximum\par}
+\textit{Research draft with an exact finite certificate \quad / \quad 19 December 2026}
+
+\sub{Problem and result}
+Let $S_0=0$ and let the independent increments be $+1$ with probability $p\in(0,1)$ and $-1$ with probability $q=1-p$. Write $M_t=\max_{0\le i\le t} S_i$. Choose a stopping time $\tau\le N$ for the observed walk to maximize
+\[
+                         \PP(M_N-S_\tau\le1).
+\]
+Use state $(n,i)$ with $n$ steps remaining and drawdown $i=M_t-S_t$. At $i=1$ stopping is optimal exactly for $p\le p_n$. The threshold property is due to Allaart [1]. We give its proof on page 2 for completeness.
+
+\sub{Theorem}
+For every integer $m\ge2$ the critical probabilities satisfy
+\[
+                    \boxed{\quad p_{2m}<p_{2m+2}.\quad}
+\]
+This strengthens the weak inequality in Conjecture 2.2 of [1], also stated as Conjecture 2.4 in [2]. The argument is independent of convergence of the cutoffs.
+
+\sub{Idea of the proof}
+Work exactly at $p=p_{2m}$. Induction permits continuing at all smaller even horizons down to four. For the comparison at $2m+2$ we can also continue at $2m$, where both decisions tie. Use a baseline that waits until three steps remain. Relative to this baseline, an earlier stop at drawdown one has a deterministic gain depending only on how many steps remain.
+
+The positive gains at odd horizons increase with remaining time, so the first odd-time return to drawdown one captures the largest available positive gain. Its distribution is independent of the starting horizon. The key bound shows that at the cutoff, only returns within 17 steps can contribute, even as $m$ grows. Their combined gain increases more slowly than the gain from stopping immediately.
+
+\sub{Verification status}
+Pages 3--4 give the induction. Pages 5--6 derive the estimates and specify the finite calculations. The companion \texttt{verify.py} checks them using integers and rational polynomial arithmetic. The analysis and its connection to the code still require independent review. This is not a machine-checked proof or a priority claim.
+\newpage
+\head{1 \quad Bellman recursion and the threshold property}
+Let $P f(i)=p f((i-1)_+)+q f(i+1)$. The immediate win probability at drawdown 0 or 1 is $U_n=\PP(M_n\le1)$, and is zero otherwise. With positive time left one can always continue at 0, since stopping after one more step guarantees win probability $U_{n-1}\ge U_n$. One can also continue at $i\ge2$. Thus the value vector $v_n$ starts at $v_0(i)=\mathbf1_{\{i\le1\}}$ and equals $Pv_{n-1}$ except that
+\[
+ W_n=(Pv_{n-1})(1),\qquad v_n(1)=\max(U_n,W_n).
+\]
+Write $D_n=W_n-U_n$ and $D_0=0$. These functions are continuous in $p$.
+
+\sub{A renewal argument following Allaart [1]}
+Let $T(z)$ generate first-passage probabilities $t_i$ from 0 to $+1$ on the unrestricted walk, so $T=pz+qzT^2$. The first positive return to drawdown 1 from 1 has generating function $f=qzT+pqz^2/(1-pz)$, by splitting on the first step. If there is no return, only an all-up path can win at the horizon. Consequently $W_n=p^n+\sum_{j=1}^n f_jv_{n-j}(1)$, where $f_j=[z^j]f$.
+
+Set $a_j=1-\sum_{r=1}^j p^r$ for $j\ge1$. First passage to 2 has series $T^2$, so $\sum_{n\ge0}U_nz^n=(1-T^2)/(1-z)$. Substitution gives, for $n\ge1$,
+\[
+ D_n=\sum_{j=1}^n f_j\pos{D_{n-j}}+\sum_{i=1}^{n-1}t_i a_{n-i}-a_n.
+\]
+Indeed $1/(1-pz)-(1-f)(1-T^2)/(1-z)=-(1-T)z(q-pz)/((1-z)(1-pz))$ follows directly from the equation for $T$.
+
+On $0<p\le1/2$, all $f_j,t_i$ are nondecreasing since the paths have at least as many up as down steps. Also $a_j>0$ and $a'_{n-i}\ge a'_n$. Thus the derivative of the last two terms together is at least $(-a'_n)(1-\sum_{i<n}t_i)>0$. Induction makes $D_n$ strictly increasing there, with $D_n(0)=-1$.
+
+For $p\ge1/2$ write $Z^i$ for the drawdown chain started at $i$. Reversing and negating increments gives $Z_n^0$ the maximum law with up probability $q\le p$, so $U_n\le\PP(Z^0_n\le1)$. Conditioning this bound on the first step and allowing a stop at $n-1$ if $Z^1_{n-1}\le1$, otherwise at $n$, yields for $n\ge2$
+\[
+ D_n\ge p\,[\PP(Z^1_{n-1}\le2)-\PP(Z^0_{n-1}\le1)].
+\]
+Under common steps $Z^0\le Z^1\le Z^0+1$, giving inclusion. For $n\ge4$, $n-3$ up steps then two down steps give strict inclusion. Hence $p_n$ is the unique zero below $1/2$ for $n\ge4$. Directly $p_1=1$ and $p_2=p_3=1/2$.
+\newpage
+\head{2 \quad Reducing the decision to one odd return}
+Write $C_j=\binom{2j}{j}/(j+1)$ and $c_j=C_j(pq)^j$. For $n\ge3$ the baseline waits until three steps remain and then plays optimally. Its value is $F_n=P^{n-3}v_3$. Define the two gains from stopping immediately instead at drawdown one,
+\[
+ A_j=U_{2j}-F_{2j}(1),\qquad B_j=U_{2j+1}-F_{2j+1}(1)\quad(j\ge2).
+\]
+Set $B_j=0$ for $j<2$ as a convention for ineligible stops. Let $\Delta X_j=X_{j+1}-X_j$.
+
+\sub{Estimates used in the induction}
+For $49/100\le p\le1/2$ the following bounds hold (pages 5--6).
+\begin{align*}
+ B_j&\le0 &&(2\le j\le7),\\
+ \Delta B_j&\ge0 &&(j\ge7),\\
+ 0.18c_j\le\Delta B_j&\le0.38c_j &&(j\ge40),\\
+ \Delta A_j&\ge0.22c_j,\qquad B_j-A_j\le1.10c_j &&(j\ge50).
+\end{align*}
+In particular $B_j^+=\max(B_j,0)$ is nondecreasing on all integer indices. All finite decimals in the proof are exact rationals.
+
+\sub{Induction hypothesis and representation}
+The initial comparisons through $p_{100}$ and $p_{100}>0.49$ are certified on page 6. Take $m\ge50$, assume $p_4<p_6<\cdots<p_{2m}$, and fix $p=p_{2m}$. When continuation is forced initially at either $2m$ or $2m+2$, every subsequent even decision with at least four steps left can be taken as continuation. This follows by strict induction below $2m$ and indifference at $2m$.
+
+Starting at drawdown one, let $\sigma$ be its first return at a positive \emph{odd} step, allowing intervening even returns, with $\sigma=\infty$ if absent. Write $h_l=\PP(\sigma=2l-1)$ for $l\ge1$. For $r=m,m+1$,
+\[
+ W_{2r}=F_{2r}(1)+L_r,\qquad L_r=\sum_{l\ge1}h_l B_{r-l}^+ . \tag{1}
+\]
+Indeed, the gain of any policy that first departs from waiting by stopping early is the expected difference between its stop reward and the conditional baseline value there, zero if it never departs. This follows by conditioning at that decision. Only odd horizons above three need be considered. The earliest eligible visit has the largest positive part on each path, and taking it if positive, otherwise using the baseline, attains this bound. In particular $A_m=L_m$.
+\newpage
+\head{3 \quad A uniform bound on relevant returns}
+Let $N_l$ be the number of paths giving $\sigma=2l-1$. Direct counting gives
+\[
+\begin{array}{c|rrrrrrrrr}
+ l &1&2&3&4&5&6&7&8&9\\ \hline
+ N_l&0&1&3&9&28&90&297&1001&3432
+\end{array}
+\]
+To reproduce the count, start with one unit at state 1. Send each unit to both successors, and at each odd step record and remove the mass at 1. Each such returning path has at least $l$ up steps, since the reflected drawdown can return to 1 only if the net walk increment is nonnegative. Therefore
+\[
+ h_l\le N_l p^l q^{l-1}\le 2 N_l(pq)^l\le 2N_l/4^l .
+\]
+
+\sub{Localization at the old cutoff}
+Suppose $B_{m-9}>0$. For $1\le l\le9$, all the gains from index $m-l$ through $m$ are positive. Telescoping gives $B_m-B_{m-l}^+\ge0.18l c_m$ since $c_j$ decreases with $j$. For $l>9$ use $B_{m-l}^+\le B_{m-9}$ instead. Thus
+\[
+ B_m-B_{m-l}^+\ge0.18\min(l,9)c_m,\qquad B_m\ge0.18\cdot9c_m.
+\]
+Accounting also for the missing mass $1-\sum h_l$ in (1), we obtain
+\[
+ B_m-A_m\ge0.18 c_m
+ \left[9-\sum_{l=1}^{8}(9-l)\frac{2N_l}{4^l}\right]
+ =0.18c_m\frac{221423}{32768}>1.10 c_m.
+\]
+This contradicts page 3. Hence $B_{m-9}^+=0$ and all $l\ge10$ contribute zero to both $L_m$ and $L_{m+1}$, as claimed.
+
+\sub{The two-step comparison}
+For $1\le l\le9$ we have $B_{m+1-l}^+-B_{m-l}^+\le0.38c_{m-l}$. As $C_{j+1}/C_j=(4j+2)/(j+2)$ increases, $C_{m-l}/C_m$ decreases with $m$ for fixed $l$. It follows that
+\[
+ \frac{L_{m+1}-L_m}{c_m}\le0.38
+ \sum_{l=1}^9\frac{2N_l C_{50-l}}{C_{50}}
+ =0.38\cdot\frac{175622032995}{318219269134}<0.38\cdot0.56.
+\]
+Thus $U_{2m+2}-W_{2m+2}=\Delta A_m-(L_{m+1}-L_m)>0.0072c_m>0$.
+By the threshold property this gives $p_{2m+2}>p_{2m}$, completing the induction.
+\newpage
+\head{4 \quad Computing the baseline differences}
+The Bellman recursion at $p\le1/2$ gives
+\[
+ v_3=(1-p^2q,\ 1-p^2,\ 3p^2q+pq^2,\ p^2,\ p^3,\ 0,\ldots).
+\]
+For $g_i(f)=f(i)-f(i+1)$ set $g_{-1}(f)=0$. Taking differences gives
+$g_i(Pf)=p g_{i-1}(f)+q g_{i+1}(f)$ for $i\ge0$. Thus gradients evolve by the walk killed at $-1$. Put
+\[
+ G_{a,i}(j)=g_i(P^{2j+a}v_3)/c_j,\qquad a=-3,-2,\quad i=0,1,2.
+\]
+For integral $a,b$ define $R_j(a,b)=\binom{2j+a}{j+b}/\binom{2j}j$. For all indices used below the factorials have nonnegative arguments. With $b=(a+i-k)/2$ inside the sum,
+\[
+ G_{a,i}(j)=(j+1)
+ \sum_{\substack{0\le k\le4\\a+i-k\ {\rm even}}}
+ [R_j(a,b)-R_j(a,b+k+1)]p^b q^{a-b}g_k(v_3).
+\]
+Indeed the unrestricted count from $i$ to $k$ has $j+b$ steps toward smaller drawdown. Reflecting the path after its first hit of $-1$ changes the endpoint to $-2-k$, giving the second count. The original path weight is the same for all paths with the original endpoint.
+
+\sub{From killed walks to three rational functions}
+First passage to $+2$ occurs at $2j+2$ with probability $C_{j+1}p^{j+2}q^j$, by the coefficient of $T^2$ on page 2 (or the ballot count). Since $(P^2f)(1)=p^2 f(0)+2pq f(1)+q^2 f(3)$, define
+\[
+ K_a(j)=q^2(G_{a,1}+G_{a,2})-p^2G_{a,0}
+             -p^2\frac{4j+2}{j+2}.
+\]
+The final term accounts for the loss of immediate stopping probability over two added steps, identical for both parities. Direct subtraction gives
+\[
+ \frac{\Delta A_j}{c_j}=K_{-3}(j),\qquad
+ \frac{\Delta B_j}{c_j}=K_{-2}(j),\qquad
+ J(j):=\frac{B_j-A_j}{c_j}=qG_{-3,1}-pG_{-3,0}.
+\]
+The last identity uses $U_{2j}=U_{2j+1}$. For example, at $p=1/2$ the three functions reduce respectively to
+\[
+ \frac{j-4}{4(j+2)},\qquad \frac{j(j-7)}{4(j+2)(j+3)},\qquad \frac{j-1}{j+2}.
+\]
+\newpage
+\head{5 \quad Exact finite certificates}
+\sub{Polynomial inequalities}
+In the ratios on page 5 use $R_j(a,b)=(2j+1)_a/[(j+1)_b(j+1)_{a-b}]$, with $(x)_{-h}=1/(x-h)_h$ for $h>0$. For each row substitute
+\[
+ j=j_0+y,\qquad p=\frac{49+50z}{100(1+z)},\qquad y,z\ge0.
+\]
+Cancel common factors and choose the denominator sign so its constant coefficient is positive. The numerator and denominator of each resulting rational function have only nonnegative coefficients. The last column gives the number of nonzero numerator coefficients after cancellation.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Expression}&j_0&\text{Count}\\ \midrule
+ K_{-3}-22/100&50&12\\
+ K_{-2}&7&23\\
+ K_{-2}-18/100&40&24\\
+ 38/100-K_{-2}&40&24\\
+ 110/100-J&50&12\\ \bottomrule
+\end{array}
+\]
+For $2\le j\le7$ apply the same $p$ substitution to $F_{2j+1}(1)-U_{2j+1}$ by iterating $P$ directly from $v_3$. The numerator counts are $6,8,10,12,14,16$ respectively, again with nonnegative coefficients. Continuity covers $p=1/2$, also checked separately. These finite expansions are reproduced by \texttt{verify.py}.
+
+\sub{Base cases}
+For $j=2,\ldots,50$ in order, these integers $a_j$ bracket $p_{2j}$ strictly between $a_j/10^6$ and $(a_j+1)/10^6$.
+\begin{center}\small\ttfamily
+\begin{tabular}{rrrrrrr}
+468989&471448&474706&477526&479846&481753&483307\\
+484536&485545&486398&487131&487767&488327&488823\\
+489266&489665&490027&490356&490658&490935&491191\\
+491429&491649&491855&492047&492228&492398&492557\\
+492708&492851&492987&493115&493237&493354&493465\\
+493571&493672&493769&493862&493951&494037&494119\\
+494199&494275&494349&494420&494488&494555&494619
+\end{tabular}
+\end{center}
+At each endpoint the checker runs page 2's recursion scaled by $10^{6n}$ at step $n$. It checks $U_{2j}-W_{2j}>0$ on the left and $<0$ on the right, and disjointness. No numerical root finder is required.
+
+\small
+[1] P. C. Allaart (2010). \href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf}{How to stop near the top in a random walk?} RIMS K\^oky\^uroku 1682, 33--40.
+
+[2] J. A. Islas (2017). \href{https://arxiv.org/abs/1711.08857}{Oscillation criteria for stopping near the top of a random walk}. arXiv:1711.08857.
+\end{document}
