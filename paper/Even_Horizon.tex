@@ -2,8 +2,8 @@
 \usepackage[margin=1in,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
 \definecolor{ink}{HTML}{135D66}
-\hypersetup{colorlinks=true,urlcolor=ink}
-\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Research note \quad 19 December 2026}\cfoot{\thepage}
+\hypersetup{pdfauthor={Joonyoung Hyun},pdftitle={Strict monotonicity of the even cutoffs  for stopping near a random walk's maximum},colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small Revised \quad 20 December 2026}\cfoot{\thepage}
 \setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
 \newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
 \newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
@@ -13,14 +13,14 @@
 \newcommand{\D}{\mathcal D}
 \begin{document}
 {\LARGE\bfseries Strict monotonicity of the even cutoffs\\[4pt] for stopping near a random walk's maximum\par}
-\textit{Research draft with an exact finite certificate \quad / \quad 19 December 2026}
+\textbf{Joonyoung Hyun} \quad\textit{First published 19 December 2026}
 
 \sub{Problem and result}
 Let $S_0=0$ and let the independent increments be $+1$ with probability $p\in(0,1)$ and $-1$ with probability $q=1-p$. Write $M_t=\max_{0\le i\le t} S_i$. Choose a stopping time $\tau\le N$ for the observed walk to maximize
 \[
                          \PP(M_N-S_\tau\le1).
 \]
-Use state $(n,i)$ with $n$ steps remaining and drawdown $i=M_t-S_t$. At $i=1$ stopping is optimal exactly for $p\le p_n$. The threshold property is due to Allaart [1]. We give its proof on page 2 for completeness.
+Use state $(n,i)$ with $n$ steps remaining and drawdown $i=M_t-S_t$. At $i=1$ stopping is optimal exactly for $p\le p_n$. The threshold property is due to Allaart [1]. Section 1 gives a proof.
 
 \sub{Theorem}
 For every integer $m\ge2$ the critical probabilities satisfy
@@ -32,10 +32,11 @@ This strengthens the weak inequality in Conjecture 2.2 of [1], also stated as Co
 \sub{Idea of the proof}
 Work exactly at $p=p_{2m}$. Induction permits continuing at all smaller even horizons down to four. For the comparison at $2m+2$ we can also continue at $2m$, where both decisions tie. Use a baseline that waits until three steps remain. Relative to this baseline, an earlier stop at drawdown one has a deterministic gain depending only on how many steps remain.
 
-The positive gains at odd horizons increase with remaining time, so the first odd-time return to drawdown one captures the largest available positive gain. Its distribution is independent of the starting horizon. The key bound shows that at the cutoff, only returns within 17 steps can contribute, even as $m$ grows. Their combined gain increases more slowly than the gain from stopping immediately.
+At the induction step, the positive parts of the odd-horizon gains are nondecreasing in the remaining time, so the first odd-time return to drawdown one captures the largest available positive gain. Its distribution is independent of the starting horizon. The key bound shows that at the cutoff, only returns within 17 steps can contribute, even as $m$ grows. Their combined gain increases more slowly than the gain from stopping immediately.
 
-\sub{Verification status}
-Pages 3--4 give the induction. Pages 5--6 derive the estimates and specify the finite calculations. The companion \texttt{verify.py} checks them using integers and rational polynomial arithmetic. The analysis and its connection to the code still require independent review. This is not a machine-checked proof or a priority claim.
+\sub{Formal verification}
+Lean 4.19.0 and Mathlib verify \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/EvenProof/Walk.lean}{\texttt{EvenProof.allaart}} for all finite decision trees. The theorem identifies the optimal stopping region and proves strict ordering from horizon four onward. The formal proof uses two finite comparison tables in place of the first-return calculation in Section 3. Four finite checks use \texttt{native\_decide}, which relies on Lean's compiler. See the \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/ProofGuide.md}{proof guide}.
+\par{\small ChatGPT and Codex assisted with the mathematics, formalization and writing. See the \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/AI_DISCLOSURE.txt}{AI disclosure}.\par}
 \newpage
 \head{1 \quad Bellman recursion and the threshold property}
 Let $P f(i)=p f((i-1)_+)+q f(i+1)$. The immediate win probability at drawdown 0 or 1 is $U_n=\PP(M_n\le1)$, and is zero otherwise. With positive time left one can always continue at 0, since stopping after one more step guarantees win probability $U_{n-1}\ge U_n$. One can also continue at $i\ge2$. Thus the value vector $v_n$ starts at $v_0(i)=\mathbf1_{\{i\le1\}}$ and equals $Pv_{n-1}$ except that
@@ -55,7 +56,7 @@ Indeed $1/(1-pz)-(1-f)(1-T^2)/(1-z)=-(1-T)z(q-pz)/((1-z)(1-pz))$ follows directl
 
 On $0<p\le1/2$, all $f_j,t_i$ are nondecreasing since the paths have at least as many up as down steps. Also $a_j>0$ and $a'_{n-i}\ge a'_n$. Thus the derivative of the last two terms together is at least $(-a'_n)(1-\sum_{i<n}t_i)>0$. Induction makes $D_n$ strictly increasing there, with $D_n(0)=-1$.
 
-For $p\ge1/2$ write $Z^i$ for the drawdown chain started at $i$. Reversing and negating increments gives $Z_n^0$ the maximum law with up probability $q\le p$, so $U_n\le\PP(Z^0_n\le1)$. Conditioning this bound on the first step and allowing a stop at $n-1$ if $Z^1_{n-1}\le1$, otherwise at $n$, yields for $n\ge2$
+For $1/2\le p<1$ write $Z^i$ for the drawdown chain started at $i$. Reversing and negating increments gives $Z_n^0$ the maximum law with up probability $q\le p$, so $U_n\le\PP(Z^0_n\le1)$. Conditioning this bound on the first step and allowing a stop at $n-1$ if $Z^1_{n-1}\le1$, otherwise at $n$, yields for $n\ge2$
 \[
  D_n\ge p\,[\PP(Z^1_{n-1}\le2)-\PP(Z^0_{n-1}\le1)].
 \]
@@ -111,10 +112,10 @@ Accounting also for the missing mass $1-\sum h_l$ in (1), we obtain
  \left[9-\sum_{l=1}^{8}(9-l)\frac{2N_l}{4^l}\right]
  =0.18c_m\frac{221423}{32768}>1.10 c_m.
 \]
-This contradicts page 3. Hence $B_{m-9}^+=0$ and all $l\ge10$ contribute zero to both $L_m$ and $L_{m+1}$, as claimed.
+This contradicts the bound $B_m-A_m\le1.10c_m$ in Section 2. Hence $B_{m-9}^+=0$ and all $l\ge10$ contribute zero to both $L_m$ and $L_{m+1}$, as claimed.
 
 \sub{The two-step comparison}
-For $1\le l\le9$ we have $B_{m+1-l}^+-B_{m-l}^+\le0.38c_{m-l}$. As $C_{j+1}/C_j=(4j+2)/(j+2)$ increases, $C_{m-l}/C_m$ decreases with $m$ for fixed $l$. It follows that
+For $1\le l\le9$, taking positive parts cannot increase a nonnegative increment, so $B_{m+1-l}^+-B_{m-l}^+\le0.38c_{m-l}$. As $C_{j+1}/C_j=(4j+2)/(j+2)$ increases, $C_{m-l}/C_m$ decreases with $m$ for fixed $l$. Using $h_l\le 2N_l(pq)^l$ cancels the factor $(pq)^{-l}$ in $c_{m-l}/c_m$, giving
 \[
  \frac{L_{m+1}-L_m}{c_m}\le0.38
  \sum_{l=1}^9\frac{2N_l C_{50-l}}{C_{50}}
@@ -122,6 +123,11 @@ For $1\le l\le9$ we have $B_{m+1-l}^+-B_{m-l}^+\le0.38c_{m-l}$. As $C_{j+1}/C_j=
 \]
 Thus $U_{2m+2}-W_{2m+2}=\Delta A_m-(L_{m+1}-L_m)>0.0072c_m>0$.
 By the threshold property this gives $p_{2m+2}>p_{2m}$, completing the induction.
+
+\sub{How the Lean comparison works}
+The \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/EvenProof/Barrier.lean}{two tables} bound the gain over the baseline through 18 Bellman updates. For predecessor bounds $a,b$, each new entry dominates both $(a+b)/2$ and $0.49a+0.51b$. By linearity it bounds $pa+qb$ throughout the interval. At odd horizons it also covers the gain from stopping.
+
+If $B_{m-9}>0$, the first table gives $A_m<B_m-1.62c_m+0.52c_m$, contradicting $B_m-A_m\le1.10c_m$. With those earlier gains excluded, the second table bounds the increase in the continuation premium by less than $0.22c_m\le\Delta A_m$. This strict comparison suffices for the induction.
 \newpage
 \head{4 \quad Computing the baseline differences}
 The Bellman recursion at $p\le1/2$ gives
@@ -191,7 +197,7 @@ For $j=2,\ldots,50$ in order, these integers $a_j$ bracket $p_{2j}$ strictly bet
 494199&494275&494349&494420&494488&494555&494619
 \end{tabular}
 \end{center}
-At each endpoint the checker runs page 2's recursion scaled by $10^{6n}$ at step $n$. It checks $U_{2j}-W_{2j}>0$ on the left and $<0$ on the right, and disjointness. No numerical root finder is required.
+\texttt{verify.py} scales the recursion by $10^{6n}$ at step $n$. Independently, \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/EvenProof/Grid.lean}{\texttt{Grid.lean}} checks disjointness and both strict signs of $U_{2j}-W_{2j}$ in rational arithmetic, then proves agreement with the real recursion.
 
 \small
 [1] P. C. Allaart (2010). \href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf}{How to stop near the top in a random walk?} RIMS K\^oky\^uroku 1682, 33--40.
