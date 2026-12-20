@@ -6,7 +6,7 @@ At drawdown one in a Bernoulli random walk, the optimal stopping cutoffs satisfy
 
 [Research paper](paper/Even_Horizon.pdf) · [TeX source](paper/Even_Horizon.tex) · [Formal theorem](EvenProof/Walk.lean) · [Proof guide](ProofGuide.md)
 
-The paper records the original argument before formalization. Its [Python checks](paper/verify.py) accompany that argument. The Lean proof uses finite comparison tables in place of the first-return calculation.
+The revised paper links the main Lean theorem and explains how the proofs differ. The [Python checks](paper/verify.py) accompany the first-return argument. Lean uses two finite comparison tables instead. See the [AI disclosure](AI_DISCLOSURE.txt).
 
 The final theorem is `EvenProof.allaart` in [EvenProof/Walk.lean](EvenProof/Walk.lean). It concerns the decision at drawdown one in the finite Bernoulli walk. It strengthens the weak ordering in [Allaart, Conjecture 2.2](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf), also [Islas, Conjecture 2.4](https://arxiv.org/abs/1711.08857). This repository makes no priority claim.
 
