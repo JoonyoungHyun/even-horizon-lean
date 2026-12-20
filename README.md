@@ -1,4 +1,6 @@
-# Strict monotonicity of the even-horizon cutoffs
+# Strict monotonicity of the even cutoffs for stopping near a random walk's maximum
+
+**Joonyoung Hyun** · December 2026 · Lean 4.19.0 · Mathlib v4.19.0
 
 At drawdown one in a Bernoulli random walk, the optimal stopping cutoffs satisfy $p_{2m}<p_{2m+2}$ for every integer $m\ge 2$.
 
@@ -47,7 +49,7 @@ The recorded [check.log](check.log) was produced by running `bash check.sh` with
 
 The final axiom report contains `propext`, `Classical.choice`, `Lean.ofReduceBool` and `Quot.sound`. There are four uses of `native_decide`, three in Barrier and one in Grid. These trust native evaluation through the Lean compiler. No custom axioms or unfinished proof terms are used. Changing to kernel-only certificates would be a separate undertaking.
 
-The only numeric data copied from the earlier supplied Lean file are the 49 proposed lower endpoints. The new proof checks these again using rational Bellman values and proves a cast theorem into the real recursion. It does not import the earlier conditional theorem. The proof also takes a different route through the localization argument. See [ProofGuide.md](ProofGuide.md) for the correspondence. In particular the result does not certify every auxiliary formula in the earlier manuscript.
+The formalization verifies 49 proposed lower endpoints using rational Bellman values and proves that the rational calculations agree with the real recursion. See [ProofGuide.md](ProofGuide.md) for the correspondence. In particular the result does not certify every auxiliary formula in the earlier manuscript.
 
 ## Review order
 
@@ -55,3 +57,29 @@ The only numeric data copied from the earlier supplied Lean file are the 49 prop
 2. Check the dependency reports printed by the root module and inspect the finite statements `node`, `obs`, `last` and `certified`.
 3. Read `EvenProof.strict_even` in Result and `EvenProof.stepAtCutoff` in Small alongside the proof guide.
 4. Compare the stopping problem and cutoff indexing with the original papers. Independent review is welcome.
+
+## Citation
+
+Use [CITATION.cff](CITATION.cff) for the software. For the research note, use the following BibTeX entry.
+
+```bibtex
+@misc{Hyun2026EvenHorizon,
+  author = {Joonyoung Hyun},
+  title  = {Strict monotonicity of the even cutoffs for stopping near a random walk's maximum},
+  year   = {2026},
+  note   = {Research note},
+  url    = {https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/paper/Even_Horizon.pdf}
+}
+```
+
+When citing a specific proof, include the commit hash and [`EvenProof.allaart`](EvenProof/Walk.lean).
+
+## License
+
+Copyright © 2026 Joonyoung Hyun.
+
+The Lean proofs, scripts, and repository documentation are licensed under [Apache 2.0](LICENSE). The [paper](paper/Even_Horizon.pdf) and its [LaTeX source](paper/Even_Horizon.tex) are licensed under [CC BY 4.0](PAPER-LICENSE.txt). Give appropriate credit, link to the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
+
+## Related research
+
+[Nested optimal cutoffs for the last success](https://github.com/JoonyoungHyun/nested-cutoffs-lean)
