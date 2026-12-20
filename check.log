@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Barrier
+Checking Window
+Checking Bellman
+Checking Polys
+Checking Gains
+Checking Killed
+Checking Gradient
+Checking Differences
+Checking Small
+'EvenProof.stepAtCutoff' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking Grid
+Checking Survival
+Checking Threshold
+Checking High
+Checking Result
+'EvenProof.strict_even' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking Walk
+'EvenProof.allaart' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+EvenProof.allaart :
+  ∃ f,
+    ∀ (m : ℕ),
+      2 ≤ m →
+        (0 < f (2 * m) ∧ f (2 * m) < 1 / 2) ∧
+          f (2 * m) < f (2 * m + 2) ∧ ∀ (p : ℝ), 0 < p → p < 1 → (EvenProof.BestStop p (2 * m) ↔ p ≤ f (2 * m))
+'EvenProof.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.strict_even' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'EvenProof.allaart' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]

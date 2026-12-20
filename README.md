@@ -1,0 +1,57 @@
+# Strict monotonicity of the even-horizon cutoffs
+
+At drawdown one in a Bernoulli random walk, the optimal stopping cutoffs satisfy $p_{2m}<p_{2m+2}$ for every integer $m\ge 2$.
+
+[Research paper](paper/Even_Horizon.pdf) · [TeX source](paper/Even_Horizon.tex) · [Formal theorem](EvenProof/Walk.lean) · [Proof guide](ProofGuide.md)
+
+The paper records the original argument before formalization. Its [Python checks](paper/verify.py) accompany that argument. The Lean proof uses finite comparison tables in place of the first-return calculation.
+
+The final theorem is `EvenProof.allaart` in [EvenProof/Walk.lean](EvenProof/Walk.lean). It concerns the decision at drawdown one in the finite Bernoulli walk. It strengthens the weak ordering in [Allaart, Conjecture 2.2](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf), also [Islas, Conjecture 2.4](https://arxiv.org/abs/1711.08857). This repository makes no priority claim.
+
+```lean
+theorem allaart :
+    ∃ f : ℕ → ℝ, ∀ m, 2 ≤ m →
+      (0 < f (2*m) ∧ f (2*m) < 1/2) ∧
+      f (2*m) < f (2*m+2) ∧
+      ∀ p : ℝ, 0 < p → p < 1 → (BestStop p (2*m) ↔ p ≤ f (2*m))
+```
+
+The witness is `cutoff`. The parameter of this function is the **actual number of remaining steps**. For example, the first strict inequality is between 4 and 6.
+
+## What the statement means
+
+In [Walk.lean](EvenProof/Walk.lean), a path is a list of Boolean steps, with true contributing +1 and false contributing −1. `mass` sums a function over length-n paths with the product weights p and 1−p. The current position is zero and the prior maximum is the drawdown i. The final maximum is the larger of i and the maximum future prefix sum, including the empty prefix. A rule either stops now or chooses a subtree according to the observed step. An exhausted path forces a stop. The payoff is one exactly when the final maximum minus the selected position is at most one.
+
+`BestStop p n` compares an immediate stop at i = 1 against **every finite decision tree**. The model directly encodes deterministic nonanticipating stopping policies over a finite binary tree. A usual finite stopping time can be represented by branching on each observed prefix until its stopping event holds. The project does not define a separate filtered probability space or prove an equivalence theorem to a measure-theoretic API. This distinction is relevant to independent statement review.
+
+## Reproduction
+
+Use Lean 4.19.0 and mathlib v4.19.0. With elan, Lake, Git and access to the dependency repositories, run from this directory.
+
+```sh
+lake update
+lake exe cache get
+lake build
+lake env lean EvenProof.lean
+```
+
+For an independent rebuild of these modules into a fresh temporary directory after dependency setup, run
+
+```sh
+lake env bash check.sh
+```
+
+The recorded [check.log](check.log) was produced by running `bash check.sh` with the Lean 4.19.0 binary and the v4.19.0 mathlib compiled cache on LEAN_PATH. This machine used dependency source archives and the upstream mathlib cache directly. A networked Lake dependency installation was not independently tested. No project oleans are shipped.
+
+## Trust and scope
+
+The final axiom report contains `propext`, `Classical.choice`, `Lean.ofReduceBool` and `Quot.sound`. There are four uses of `native_decide`, three in Barrier and one in Grid. These trust native evaluation through the Lean compiler. No custom axioms or unfinished proof terms are used. Changing to kernel-only certificates would be a separate undertaking.
+
+The only numeric data copied from the earlier supplied Lean file are the 49 proposed lower endpoints. The new proof checks these again using rational Bellman values and proves a cast theorem into the real recursion. It does not import the earlier conditional theorem. The proof also takes a different route through the localization argument. See [ProofGuide.md](ProofGuide.md) for the correspondence. In particular the result does not certify every auxiliary formula in the earlier manuscript.
+
+## Review order
+
+1. Audit `mass`, `peak`, `selected`, `reward`, `win`, `BestStop` and `allaart` in Walk.
+2. Check the dependency reports printed by the root module and inspect the finite statements `node`, `obs`, `last` and `certified`.
+3. Read `EvenProof.strict_even` in Result and `EvenProof.stepAtCutoff` in Small alongside the proof guide.
+4. Compare the stopping problem and cutoff indexing with the original papers. Independent review is welcome.
