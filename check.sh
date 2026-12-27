@@ -7,7 +7,7 @@ trap 'rm -rf "$out"' EXIT
 mkdir -p "$out/EvenProof"
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 lean --version
-for file in Barrier Window Bellman Polys Gains Killed Gradient Differences Small Grid Survival Threshold High Result Walk; do
+for file in Barrier Window Bellman Polys Gains Killed Gradient Differences Small Grid Survival Threshold High Result Walk Convergence; do
   echo "Checking $file"
   lean -o "$out/EvenProof/$file.olean" "EvenProof/$file.lean"
 done

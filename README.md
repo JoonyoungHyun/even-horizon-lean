@@ -1,8 +1,24 @@
-# Strict monotonicity of the even cutoffs for stopping near a random walk's maximum
+# Convergence and even monotonicity for stopping near a random walk's maximum
 
 **Joonyoung Hyun** · December 2026 · Lean 4.19.0 · Mathlib v4.19.0
 
-At drawdown one in a Bernoulli random walk, the optimal stopping cutoffs satisfy $p_{2m}<p_{2m+2}$ for every integer $m\ge 2$.
+At drawdown one in a Bernoulli random walk, the optimal stopping cutoffs satisfy two conjectures from [Allaart (2010), page 37](https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf).
+
+## Conjecture 2.1 — convergence
+
+The full sequence satisfies $p_n\to 1/2$. [Islas (2026)](https://arxiv.org/abs/2610.26670) previously proved this limit. Our alternative proof bounds the continuation advantage for each fixed $0<p<1/2$ by a geometric sequence minus a positive constant. It does not require even monotonicity. The result gives no uniform rate or higher-order expansion.
+
+[Convergence paper](paper/Convergence.pdf) · [TeX source](paper/Convergence.tex) · [Lean proof](EvenProof/Convergence.lean) · [Verification log](convergence.log)
+
+```lean
+theorem allaart_convergence :
+    ∃ f : ℕ → ℝ, Tendsto f atTop (𝓝 (1/2 : ℝ)) ∧
+      ∀ n : ℕ, 4 ≤ n → ∀ p : ℝ, 0 < p → p < 1 → (BestStop p n ↔ p ≤ f n)
+```
+
+## Conjecture 2.2 — strict even ordering
+
+The cutoffs satisfy $p_{2m}<p_{2m+2}$ for every integer $m\ge 2$.
 
 [Research paper](paper/Even_Horizon.pdf) · [TeX source](paper/Even_Horizon.tex) · [Formal theorem](EvenProof/Walk.lean) · [Proof guide](ProofGuide.md)
 
@@ -43,11 +59,11 @@ For an independent rebuild of these modules into a fresh temporary directory aft
 lake env bash check.sh
 ```
 
-The recorded [check.log](check.log) was produced by running `bash check.sh` with the Lean 4.19.0 binary and the v4.19.0 mathlib compiled cache on LEAN_PATH. This machine used dependency source archives and the upstream mathlib cache directly. A networked Lake dependency installation was not independently tested. No project oleans are shipped.
+The original [check.log](check.log) records the even proof. For the [convergence check](convergence.log), the project modules were rebuilt in dependency order with Lean 4.19.0 for Windows and the Mathlib v4.19.0 cache on LEAN_PATH. The log shows the final module and the combined root file. No project oleans are shipped.
 
 ## Trust and scope
 
-The final axiom report contains `propext`, `Classical.choice`, `Lean.ofReduceBool` and `Quot.sound`. There are four uses of `native_decide`, three in Barrier and one in Grid. These trust native evaluation through the Lean compiler. No custom axioms or unfinished proof terms are used. Changing to kernel-only certificates would be a separate undertaking.
+The convergence theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The even ordering theorem also uses `Lean.ofReduceBool`. There are four uses of `native_decide`, three in Barrier and one in Grid. These trust native evaluation through the Lean compiler. No custom axioms or unfinished proof terms are used.
 
 The formalization verifies 49 proposed lower endpoints using rational Bellman values and proves that the rational calculations agree with the real recursion. See [ProofGuide.md](ProofGuide.md) for the correspondence. In particular the result does not certify every auxiliary formula in the earlier manuscript.
 
@@ -72,13 +88,13 @@ Use [CITATION.cff](CITATION.cff) for the software. For the research note, use th
 }
 ```
 
-When citing a specific proof, include the commit hash and [`EvenProof.allaart`](EvenProof/Walk.lean).
+For the [convergence note](paper/Convergence.pdf), cite Joonyoung Hyun (2026), *Convergence of the critical probabilities for stopping near a random walk's maximum*. When citing a specific proof, include the commit hash and the theorem name, [`EvenProof.allaart_convergence`](EvenProof/Convergence.lean) or [`EvenProof.allaart`](EvenProof/Walk.lean).
 
 ## License
 
 Copyright © 2026 Joonyoung Hyun.
 
-The Lean proofs, scripts, and repository documentation are licensed under [Apache 2.0](LICENSE). The [paper](paper/Even_Horizon.pdf) and its [LaTeX source](paper/Even_Horizon.tex) are licensed under [CC BY 4.0](PAPER-LICENSE.txt). Give appropriate credit, link to the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
+The Lean proofs, scripts, and repository documentation are licensed under [Apache 2.0](LICENSE). Both papers and their LaTeX sources are licensed under [CC BY 4.0](PAPER-LICENSE.txt). Give appropriate credit, link to the [license](https://creativecommons.org/licenses/by/4.0/), and indicate any changes.
 
 ## Related research
 

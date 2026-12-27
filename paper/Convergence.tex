@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{135D66}
+\hypersetup{pdfauthor={Joonyoung Hyun},pdftitle={Convergence of the critical probabilities for stopping near a random walk's maximum},colorlinks=true,urlcolor=ink}
+\pagestyle{fancy}\fancyhf{}\lhead{\small\color{ink}PROBABILITY \quad / \quad OPTIMAL STOPPING}\rhead{\small December 2026 \quad / \quad \thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\head}[1]{\par{\Large\bfseries\color{ink}#1}\par}
+\newcommand{\sub}[1]{\par{\bfseries\color{ink}#1}\par}
+\begin{document}
+{\LARGE\bfseries Convergence of the critical probabilities\\[3pt] for stopping near a random walk's maximum\par}
+\textbf{Joonyoung Hyun}\quad December 2026
+
+\sub{The decision at drawdown one}
+Let $Y_0=0$ and let the independent steps be $+1$ with probability $p$ and $-1$ with probability $q=1-p$. Write $M_n=\max_{0\le j\le n}Y_j$. If the current position is zero and the previous maximum is $i$, the objective is to choose a stopping time $\tau\le n$ maximizing
+\[
+ \PP_p\big(\max(i,M_n)-Y_\tau\le1\big).
+\]
+At $i=1$ and $n\ge4$ there is a unique cutoff $p_n\in(0,1/2)$ such that immediate stopping is optimal precisely when $p\le p_n$ [1,3]. Ties count as optimal.
+
+\sub{Theorem}
+For every fixed $0<p<1/2$, stopping at drawdown one strictly beats forced continuation for every sufficiently large horizon. Consequently
+\[
+ \boxed{\displaystyle\lim_{n\to\infty}p_n=\frac12.}
+\]
+This proves Conjecture 2.1 of Allaart [1]. Islas [2] has already given a proof using the limiting stopping and continuation values. Here we use the finite recurrences from the Lean proof of the cutoff property [3]. A geometric bound controls the possible benefit of continuing. It works along the full sequence without any ordering assumption on the cutoffs.
+
+\sub{Survival and the Bellman recursion}
+Put $S_n(i)=\PP_p(M_n\le i)$ for $i\ge0$ and $s_n=S_n(0)$. Let $V_n(i)$ be the optimal value and set $Pf(i)=pf((i-1)_+)+qf(i+1)$. We have
+\[
+ S_0(i)=1,\qquad S_{n+1}(0)=qS_n(1),\qquad
+ S_{n+1}(i+1)=pS_n(i)+qS_n(i+2).
+\]
+The terminal value is $V_0(i)=\mathbf1_{\{i\le1\}}$. At drawdown zero one may always continue, since stopping after one step gives $S_n(1)\ge S_{n+1}(1)$. At drawdowns above one, stopping cannot win. Thus $V_{n+1}=PV_n$ except at 1, where the value is
+\[
+ V_{n+1}(1)=\max\{S_{n+1}(1), (PV_n)(1)\}.
+\]
+The existing finite decision tree formalization proves that these values are attainable and dominate all nonanticipating rules in the model [3].
+\newpage
+\head{1 \quad A negative term and a geometric bound}
+Fix $0<p<1/2$. The decreasing sequence $s_n$ has limit $\ell\ge1/2-p>0$. To see the lower bound, compare with a fair walk. First passage to 1 at step $2j+1$ has probability $\binom{2j}{j}p(pq)^j/(j+1)$ by the ballot count. Every such mass is at most its fair counterpart. Hence $s_n(p)-s_n(1/2)$ is nondecreasing, and at $n=1$ equals $1/2-p$. It follows that
+\[
+ b_n=ps_n-qs_{n+1}\longrightarrow(p-q)\ell<0.
+\]
+Choose $\delta>0$ and $N$ with $b_n\le-\delta$ for $n\ge N$.
+
+\sub{The comparison variables}
+Let $D_{n+1}=(PV_n)(1)-S_{n+1}(1)$ denote the advantage of forced continuation. Following the threshold proof in [3], set
+\begin{align*}
+ E_n&=V_n(1)-S_n(1),\qquad X_n=pV_n(0)-s_n,\\
+ Z_n(i)&=q^{i+1}\big(V_n(i+2)-S_n(i+2)+S_n(i)\big).
+\end{align*}
+Substitution of the preceding recurrences gives
+\begin{align*}
+ D_{n+1}&=X_n+Z_n(0), &E_{n+1}&=\max(0,D_{n+1}),\\
+ X_{n+1}&=pX_n+pqE_n+b_n,\\
+ Z_{n+1}(0)&=pqE_n+Z_n(1),\\
+ Z_{n+1}(i+1)&=pqZ_n(i)+Z_n(i+2).
+\end{align*}
+
+\sub{One step of the bound}
+Set $\rho=1/2+2pq=1-2(1/2-p)^2$ and $r=(1+\rho)/2$. Then $0<r<1$ and $r^2-\rho=(1-\rho)^2/4\ge0$. Suppose $A\ge0$ satisfies
+\[
+ X_n\le rA/2,\qquad Z_n(i)\le 2^{-i-1}rA\quad(i\ge0),\qquad E_n\le A. \tag{1}
+\]
+Thus $E_{n+1}\le rA$ by the current bounds on $X_n,Z_n(0)$. Also $Z_{n+1}(0)\le(pq+1/4)A=\rho A/2$ and
+\[
+ Z_{n+1}(i+1)\le(pq\,2^{-i-1}+2^{-i-3})A=2^{-i-2}\rho A .
+\]
+Any $B\ge rA$ with $X_{n+1}\le rB/2$ satisfies (1) at time $n+1$, since $\rho A\le r^2A\le rB$. Initially $X_0=p-1$ and $E_0=Z_0(i)=0$, so $A=0$ works. Taking $B=\max(rA,2X_{n+1}/r)$ gives a finite bound at every time, in particular at $N$.
+\newpage
+\head{2 \quad Strict stopping and convergence}
+Let $A_N$ be a bound at time $N$. Once $n\ge N$, the first comparison variable satisfies
+\[
+ X_{n+1}\le (p/2+pq)A_n-\delta
+ \le \rho A_n/2-\delta\le r^2 A_n/2-\delta.
+\]
+Thus we can take $A_{N+k}=r^k A_N$ for all $k\ge0$. Keeping the strict improvement in the bound for $X$ gives
+\[
+ D_{N+k+2}=X_{N+k+1}+Z_{N+k+1}(0)
+ \le r^{k+2} A_N-\delta .
+\]
+The right side is eventually negative. Hence $p<p_n$ for all sufficiently large $n$ by the cutoff property and indifference at the cutoff. As this holds for every $p\in(0,1/2)$ and $p_n<1/2$ for $n\ge4$, the claimed convergence follows. \hfill$\square$
+
+\sub{What the formal proof checks}
+The accompanying Lean file \href{https://github.com/JoonyoungHyun/even-horizon-lean/blob/main/EvenProof/Convergence.lean}{\texttt{EvenProof/Convergence.lean}} uses the same finite path model as [3]. The variable $n$ counts the steps remaining. The theorem \texttt{eventually\_strict\_stop} proves the strict decision for fixed $p$. The theorem \texttt{cutoff\_tendsto\_half} proves convergence. The combined statement \texttt{allaart\_convergence} asserts that a single function $f$ tends to $1/2$ and satisfies
+\[
+ \forall n\ge4,\quad \forall p\in(0,1),\quad
+ \mathrm{BestStop}(p,n)\ \Longleftrightarrow\ p\le f(n).
+\]
+Here $\mathrm{BestStop}$ compares stopping now with every finite binary decision tree at drawdown one. The witness is the same cutoff used in [3]. Lean 4.19.0 reports only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} for these three theorems. The contraction depends on fixed $p$ and approaches one as $p$ approaches fairness. This proof supplies no uniform rate of convergence for $p_n$.
+
+\sub{References}
+[1] P. C. Allaart, \href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1682-05.pdf}{How to stop near the top in a random walk?} RIMS K\^oky\^uroku 1682 (2010), 33--40, Conjecture 2.1.
+
+[2] J. A. Islas, \href{https://arxiv.org/abs/2610.26670}{Convergence of the critical probabilities for stopping near the top of a random walk}, arXiv:2610.26670 (2026).
+
+[3] J. Hyun, \href{https://github.com/JoonyoungHyun/even-horizon-lean}{Strict monotonicity of the even cutoffs for stopping near a random walk's maximum}, research note and Lean 4 formalization (2026). See the modules \texttt{Survival}, \texttt{Threshold}, \texttt{Result} and \texttt{Walk}.
+
+\smallskip
+{\small\color{ink}ChatGPT and Codex assisted with mathematical development, Lean formalization, checking and writing. No priority claim is made.}
+\end{document}

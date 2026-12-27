@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'EvenProof.eventually_strict_stop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.cutoff_tendsto_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.allaart_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenProof.allaart :
+  ∃ f,
+    ∀ (m : ℕ),
+      2 ≤ m →
+        (0 < f (2 * m) ∧ f (2 * m) < 1 / 2) ∧
+          f (2 * m) < f (2 * m + 2) ∧ ∀ (p : ℝ), 0 < p → p < 1 → (EvenProof.BestStop p (2 * m) ↔ p ≤ f (2 * m))
+'EvenProof.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.strict_even' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'EvenProof.allaart' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+EvenProof.allaart_convergence :
+  ∃ f,
+    Filter.Tendsto f Filter.atTop (nhds (1 / 2)) ∧
+      ∀ (n : ℕ), 4 ≤ n → ∀ (p : ℝ), 0 < p → p < 1 → (EvenProof.BestStop p n ↔ p ≤ f n)
+'EvenProof.allaart_convergence' depends on axioms: [propext, Classical.choice, Quot.sound]
