@@ -36,6 +36,21 @@ theorem allaart :
 
 The witness is `cutoff`. The parameter of this function is the **actual number of remaining steps**. For example, the first strict inequality is between 4 and 6.
 
+## Cutoff asymptotics and the first negative difference
+
+The [asymptotics project](asymptotics/README.md) starts from the finite stopping rules. For every $m\ge 50$, [oddExact](asymptotics/Odd.lean) proves $p_{2m}<p_{2m+1}$ and the exact odd cutoff equation. For all sufficiently large $m$, [threeReturns](asymptotics/Closure.lean) proves that only odd returns at times 3, 5 and 7 contribute to the even cutoff equation. These proofs use only standard Lean axioms. See the [axiom report](asymptotics/axioms.log).
+
+For each parity $\varepsilon$, set $a_m=1/2-p_{2m+\varepsilon}$ and let $K(m)$ be the first order $k$ for which $(-1)^k\Delta^k a_m<0$. The analytic argument and [interval checks](asymptotics/density.log) give the following limits per index $m$.
+
+| Horizon | Limit of $K(m)/m$, rounded |
+|---|---:|
+| $2m$ | 2.8735525338832875 |
+| $2m+1$ | 0.6695084489598689 |
+
+**The numerical limits are conditional in Lean.** [Failure.cutoff_growth](asymptotics/Main.lean) proves the limit given the signed integral representation, integrability and local sign bounds. The [audit](asymptotics/README.md) explains those inputs and the remaining formal work.
+
+Run the [separate reproduction steps](asymptotics/README.md#reproduction) from `asymptotics/`. The root build below covers the original convergence and ordering proofs.
+
 ## What the statement means
 
 In [Walk.lean](EvenProof/Walk.lean), a path is a list of Boolean steps, with true contributing +1 and false contributing −1. `mass` sums a function over length-n paths with the product weights p and 1−p. The current position is zero and the prior maximum is the drawdown i. The final maximum is the larger of i and the maximum future prefix sum, including the empty prefix. A rule either stops now or chooses a subtree according to the observed step. An exhausted path forces a stop. The payoff is one exactly when the final maximum minus the selected position is at most one.
@@ -61,7 +76,7 @@ lake env bash check.sh
 
 The original [check.log](check.log) records the even proof. For the [convergence check](convergence.log), the project modules were rebuilt in dependency order with Lean 4.19.0 for Windows and the Mathlib v4.19.0 cache on LEAN_PATH. The log shows the final module and the combined root file. No project oleans are shipped.
 
-## Trust and scope
+## Trust and scope of the original proofs
 
 The convergence theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. The even ordering theorem also uses `Lean.ofReduceBool`. There are four uses of `native_decide`, three in Barrier and one in Grid. These trust native evaluation through the Lean compiler. No custom axioms or unfinished proof terms are used.
 

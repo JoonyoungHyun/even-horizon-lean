@@ -1,0 +1,44 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'seed' does not depend on any axioms
+'EvenProof.scaledV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.scaledH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.stepAtCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddFair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.threeReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.cutoff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenProof.threeReturns :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    0 < EvenProof.gain m 4 ∧
+      EvenProof.gain m 5 < 0 ∧
+        EvenProof.evenGain m =
+          EvenProof.w2 (EvenProof.pe m) * EvenProof.gain m 2 + EvenProof.w3 (EvenProof.pe m) * EvenProof.gain m 3 +
+            EvenProof.w4 (EvenProof.pe m) * EvenProof.gain m 4
+Failure.cutoff_growth.{u_1} {α : Type u_1} [MeasurableSpace α] {μ : MeasureTheory.Measure α} {ε d M : ℕ} {X f E : α → ℝ}
+  {c R : ℝ} (ha : ∀ m ≥ M, Failure.deficit ε m = ∫ (s : α), X s ^ m * f s ∂μ)
+  (hi : ∀ m ≥ M, ∀ (k : ℕ), MeasureTheory.Integrable (Failure.ker X (fun s => 1 - X s ^ d) f m k) μ)
+  (hi' : ∀ m ≥ M, ∀ (k : ℕ), MeasureTheory.Integrable (Failure.ker X (fun s => 1 - X s ^ d) E m k) μ)
+  (hx : ∀ (s : α), 0 < X s) (hw : ∀ (s : α), X s ^ d < 1) (hc : 0 < c) (he : ∀ (s : α), E s ≤ f s)
+  (left : ∀ (s : α), 1 - X s ^ d ≤ c → 0 ≤ E s) (right : ∀ (s : α), c ≤ 1 - X s ^ d → E s ≤ 0) (hr : 0 < R) (hd : 0 < d)
+  (below : ∀ a < R, ∃ r, a < r ∧ 0 < r ∧ r < R ∧ Failure.LocalSign μ X E d r)
+  (above : ∀ b > R, ∃ t, R < t ∧ t < b ∧ Failure.LocalSign μ X (fun s => -f s) d t) :
+  Filter.Tendsto (fun m => ↑(Failure.K d (Failure.deficit ε) m) / ↑m) Filter.atTop (nhds R)
