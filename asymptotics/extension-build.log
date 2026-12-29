@@ -1,0 +1,388 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Central
+Seed
+'seed' does not depend on any axioms
+EvenProof/Barrier
+EvenProof/Window
+EvenProof/Bellman
+EvenProof/Polys
+EvenProof/Gains
+EvenProof/Killed
+EvenProof/Gradient
+EvenProof/Survival
+EvenProof/Threshold
+EvenProof/High
+EvenProof/Differences
+EvenProof/Small
+'EvenProof.stepAtCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Bridge
+EvenProof/Result
+'EvenProof.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenProof/Walk
+'EvenProof.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Failure
+'Failure.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.earlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.implicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ladder
+'Failure.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rangeK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+GrowthLaw
+'Failure.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Concentration
+'Failure.band_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Main
+'Failure.cutoff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Parity
+'Failure.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Localize
+'EvenProof.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+Odd
+'EvenProof.oddExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Blocks
+'EvenProof.fourConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Returns
+'EvenProof.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sandwich
+'EvenProof.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ratios
+'EvenProof.limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Increments
+'EvenProof.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+Drift
+'EvenProof.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fair
+'EvenProof.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddFair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Closure
+'EvenProof.threeReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.cutoff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Jets
+'Failure.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Check
+'seed' does not depend on any axioms
+'EvenProof.scaledV' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.scaledH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.stepAtCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.record' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.iff_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.localized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.increments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.fair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.oddFair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenProof.threeReturns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.jets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.gap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.power_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.cutoff_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Failure.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+EvenProof.threeReturns :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    0 < EvenProof.gain m 4 ∧
+      EvenProof.gain m 5 < 0 ∧
+        EvenProof.evenGain m =
+          EvenProof.w2 (EvenProof.pe m) * EvenProof.gain m 2 + EvenProof.w3 (EvenProof.pe m) * EvenProof.gain m 3 +
+            EvenProof.w4 (EvenProof.pe m) * EvenProof.gain m 4
+Failure.cutoff_growth.{u_1} {α : Type u_1} [MeasurableSpace α] {μ : MeasureTheory.Measure α} {ε d M : ℕ} {X f E : α → ℝ}
+  {c R : ℝ} (ha : ∀ m ≥ M, Failure.deficit ε m = ∫ (s : α), X s ^ m * f s ∂μ)
+  (hi : ∀ m ≥ M, ∀ (k : ℕ), MeasureTheory.Integrable (Failure.ker X (fun s => 1 - X s ^ d) f m k) μ)
+  (hi' : ∀ m ≥ M, ∀ (k : ℕ), MeasureTheory.Integrable (Failure.ker X (fun s => 1 - X s ^ d) E m k) μ)
+  (hx : ∀ (s : α), 0 < X s) (hw : ∀ (s : α), X s ^ d < 1) (hc : 0 < c) (he : ∀ (s : α), E s ≤ f s)
+  (left : ∀ (s : α), 1 - X s ^ d ≤ c → 0 ≤ E s) (right : ∀ (s : α), c ≤ 1 - X s ^ d → E s ≤ 0) (hr : 0 < R) (hd : 0 < d)
+  (below : ∀ a < R, ∃ r, a < r ∧ 0 < r ∧ r < R ∧ Failure.LocalSign μ X E d r)
+  (above : ∀ b > R, ∃ t, R < t ∧ t < b ∧ Failure.LocalSign μ X (fun s => -f s) d t) :
+  Filter.Tendsto (fun m => ↑(Failure.K d (Failure.deficit ε) m) / ↑m) Filter.atTop (nhds R)
+Extension/Series
+'Signed.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Laplace
+'Signed.powerLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Lap.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Correction
+'Signed.corrLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Kernels
+'Signed.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.seriesLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.stoppingLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Frullani
+'Signed.frullani' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Delta
+'Signed.delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Wallis
+Extension/Mass
+'Signed.wallisLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Identity
+'Signed.correction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ErrorBound
+'Signed.corr_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Tail
+'Signed.tail3' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Estimate
+'Signed.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Phase
+'Signed.strict_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Band
+'Signed.localSignOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Crossing
+'Signed.below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.envInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Limit
+'Signed.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Rates
+'Signed.oddRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.evenRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Certificate
+'Signed.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.slopeFromCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Baseline
+'Signed.oddTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Closed
+'Signed.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Parts
+'Signed.ibp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Equations
+'Signed.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.exactOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.exactEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Normalize
+'Signed.b_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.R_lim' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Gauss
+'Signed.integratedLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Compact
+'Signed.compact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Cluster
+'Signed.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Taylor
+'Signed.taylorL' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Watson
+'Signed.watson' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Truncation
+'Signed.truncate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/AllOrders
+'Signed.anyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Secant
+'Signed.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.auxInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Shoulder
+'Signed.shoulder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Interpolate
+'Signed.interpCont' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Anti
+'Signed.anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Locate
+'Signed.eventualSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Rounding
+'Signed.exactRounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/FirstOrder
+'Signed.firstOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Leading
+'Signed.cutoffFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Derivative
+'Signed.eqRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Approx
+'Signed.approx_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/SmallRate
+'Signed.U_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/RationalRate
+'Signed.rem_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ProductRate
+'Signed.vRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Second
+'Signed.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Horizon
+'Signed.cutoffSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/GainRatio
+'Signed.gainRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Gap
+'Signed.Gap.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/RegularGap
+'Signed.gapR' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/MeanGap
+'Signed.meanGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ResidualGap
+'Signed.gapJ' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Pair
+'Signed.parityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ParityContrast
+'Signed.parityContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/DensityTail
+'Signed.densityTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.derivativeTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/BoxTransfer
+'Signed.fromBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Results
+'Signed.growthAndRounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.evenGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.oddGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Audit
+Signed.gains {p : ℝ} (lo : 0.49 ≤ p) (hi : p ≤ 0.5) (n : ℕ) (h : 2 ≤ n) :
+  EvenProof.A (EvenProof.pay p) p n = Signed.common p (Signed.maj p n) + Signed.mass p n * Signed.evenR p ↑n ∧
+    EvenProof.B (EvenProof.pay p) p n = Signed.common p (Signed.maj p n) + Signed.mass p n * Signed.oddR p ↑n
+'Signed.gains' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.majority (p : ℝ) (n : ℕ) : Signed.maj p n = Signed.Vint p n
+'Signed.majority' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.exactOdd (n : ℕ) (h : 50 ≤ n) : Signed.analyticB (EvenProof.cutoff (2 * n + 1)) n = 0
+'Signed.exactOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.exactEven :
+  ∀ᶠ (m : ℕ) in Filter.atTop,
+    Signed.analyticA (EvenProof.pe m) m =
+      EvenProof.w2 (EvenProof.pe m) * Signed.analyticB (EvenProof.pe m) (m - 2) +
+          EvenProof.w3 (EvenProof.pe m) * Signed.analyticB (EvenProof.pe m) (m - 3) +
+        EvenProof.w4 (EvenProof.pe m) * Signed.analyticB (EvenProof.pe m) (m - 4)
+'Signed.exactEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.scaledLimit :
+  ∃ x ∈ Set.Ioc 0 1, Signed.equation x = 0 ∧ ∀ e ≤ 1, Filter.Tendsto (Signed.y e) Filter.atTop (nhds x)
+'Signed.scaledLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.cutoffFirst :
+  ∃ C,
+    0 < C ∧
+      Signed.phi (2 * C) = C * (10 - 2 * Signed.Phi (2 * C)) ∧
+        Filter.Tendsto (fun n => √↑n * (1 / 2 - EvenProof.cutoff n)) Filter.atTop (nhds C)
+'Signed.cutoffFirst' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.cutoffSecond :
+  ∃ C,
+    0 < C ∧
+      Signed.phi (2 * C) = C * (10 - 2 * Signed.Phi (2 * C)) ∧
+        Filter.Tendsto (Signed.residual C) Filter.atTop (nhds (416 * C ^ 3 / Signed.phi (2 * C)))
+'Signed.cutoffSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.gainRatio :
+  Filter.Tendsto (fun m => Signed.shortB m / EvenProof.C (EvenProof.pe m) m) Filter.atTop (nhds (102 / 91))
+'Signed.gainRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.parityGap {x : ℝ} (h : Signed.equation x = 0) (v : ∀ e ≤ 1, Filter.Tendsto (Signed.y e) Filter.atTop (nhds x)) :
+  Filter.Tendsto (fun m => ↑m * (Signed.y 0 m - Signed.y 1 m)) Filter.atTop (nhds (204 * x / 91))
+'Signed.parityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.parityContrast :
+  ∃ C,
+    0 < C ∧
+      Signed.phi (2 * C) = C * (10 - 2 * Signed.Phi (2 * C)) ∧
+        Filter.Tendsto (fun m => √(2 * ↑m) * (Signed.residual C (2 * m) - Signed.residual C (2 * m + 1))) Filter.atTop
+          (nhds (725 * C / 182))
+'Signed.parityContrast' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.correction_identity {n : ℕ} (hn : 0 < n) : Signed.corr ↑n = -Real.log (√(Real.pi * ↑n) * Signed.beta n)
+'Signed.correction_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.absolute {t g : ℝ} (ht : 0 ≤ t) (hu : t < 1 / 5) (hg : 0 ≤ g) (hv : g < 7 / 200) {c : Signed.IJ → ℝ}
+  (h : Signed.Small c) : Summable fun n => |c n| * Signed.term t g n
+'Signed.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.exchange.{u_1} {α : Type u_1} [MeasurableSpace α] {μ : MeasureTheory.Measure α} {w : α → ℝ}
+  {K : Signed.IJ → α → ℝ} {c : Signed.IJ → ℝ} {t g : ℝ} (ht : 0 ≤ t) (hu : t < 1 / 5) (hg : 0 ≤ g) (hv : g < 7 / 200)
+  (hc : Signed.Small c) (pos : ∀ (n : Signed.IJ) (s : α), 0 ≤ w s * K n s)
+  (int : ∀ (n : Signed.IJ), MeasureTheory.Integrable (fun s => w s * K n s) μ)
+  (eval : ∀ (n : Signed.IJ), ∫ (s : α), w s * K n s ∂μ = Signed.term t g n) :
+  HasSum (fun n => c n * Signed.term t g n) (∫ (s : α), w s * Signed.density c K s ∂μ)
+'Signed.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Lap.mul {m a b : ℝ} {f g : ℝ → ℝ} (hf : Signed.Lap m f a) (hg : Signed.Lap m g b) :
+  Signed.Lap m (Signed.conv f g) (a * b)
+'Signed.Lap.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.powerLap {m a : ℝ} (hm : 0 < m) (ha : 0 < a) : Signed.Lap m (Signed.power a) (m ^ (-a))
+'Signed.powerLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.basis {m : ℝ} (hm : 0 < m) (i j : ℕ) : Signed.Lap m (Signed.K i j) (Signed.t m ^ (i + 1) * Signed.corr m ^ j)
+'Signed.basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.seriesLap {c : Signed.IJ → ℝ} (hc : Signed.Small c) {m : ℝ} (hm : 25 < m) :
+  HasSum (fun n => c n * Signed.term (Signed.t m) (Signed.corr m) n) (∫ (s : ℝ), Signed.tilt m (Signed.rho c) s)
+'Signed.seriesLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.stoppingLap {ε M : ℕ} {c : Signed.IJ → ℝ} (hc : Signed.Small c) (h : Signed.Expansion ε M c) {m : ℕ}
+  (hm : max 26 M ≤ m) : Failure.deficit ε m = ∫ (s : ℝ), Real.exp (-s) ^ m * (Signed.rho c s / 2)
+'Signed.stoppingLap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.watson : ∃ a, ∀ (n : ℕ), ∃ B, ∀ m > 0, |Signed.corr m - m⁻¹ * Signed.poly a n m⁻¹| ≤ B * m⁻¹ ^ (n + 1)
+'Signed.watson' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.estimate {ε M m : ℕ} {c : Signed.IJ → ℝ} (hc : Signed.Small c) (e : Signed.Expansion ε M c)
+  (hm : max 100 M ≤ m) :
+  |2 * Failure.deficit ε m - (c (0, 0) * Signed.t ↑m + c (1, 0) * Signed.t ↑m ^ 2 + Signed.third c * Signed.t ↑m ^ 3)| ≤
+    Signed.bound c * Signed.t ↑m ^ 4
+'Signed.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.anyOrder {ε M : ℕ} {c : Signed.IJ → ℝ} (hc : Signed.Small c) (e : Signed.Expansion ε M c) (n : ℕ) :
+  ∃ a B,
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      |2 * Failure.deficit ε m - Signed.poly a (n + 1) (Signed.t ↑m)| ≤ B * Signed.t ↑m ^ (n + 1)
+'Signed.anyOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.strict_peak {d : ℕ} {s y : ℝ} (hd : 0 < d) (hs : 0 < s) (hy : 0 < y) (ne : y ≠ s) :
+  Signed.score d (Signed.slope d s) y < Signed.score d (Signed.slope d s) s
+'Signed.strict_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.limit {ε d M : ℕ} {c : Signed.IJ → ℝ} {z u : ℝ} (hd : 0 < d) (hc : Signed.Small c)
+  (series : Signed.Expansion ε M c) (sign : Signed.Crossing (fun s => Signed.rho c s / 2) z u) :
+  Filter.Tendsto (fun m => ↑(Failure.K d (Failure.deficit ε) m) / ↑m) Filter.atTop (nhds ((Real.exp (↑d * z) - 1) / ↑d))
+'Signed.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.densityTail {a : ℕ → ℝ} (b : ∀ (n : ℕ), |a n| ≤ 10 ^ 46 / 2 ^ n) {w s : ℝ} (u : |w| ≤ 6 / 5)
+  (h : HasSum (fun i => a (353 + i) * w ^ (353 + i)) s) : |s| ≤ Signed.tail0 / (1 - 3 / 5)
+'Signed.densityTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.derivativeTail {a : ℕ → ℝ} (b : ∀ (n : ℕ), |a n| ≤ 10 ^ 46 / 2 ^ n) {w s : ℝ} (u : |w| ≤ 6 / 5)
+  (h : HasSum (fun i => a (353 + i) * (353 + ↑i) * w ^ (352 + i)) s) : |s| ≤ Signed.tail1 / (1 - Signed.ratio1)
+'Signed.derivativeTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.fromBoxes {a : ℕ → ℝ} {c : Signed.IJ → ℝ} {p b l r : ℝ} (t : Signed.TaylorData c a)
+  (q : Signed.Boxes a p b l r) : Signed.Certificate c p b l r
+'Signed.fromBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.certified {c : Signed.IJ → ℝ} {a b l r : ℝ} (q : Signed.Certificate c a b l r) :
+  ∃ w ∈ Set.Ioo l r,
+    Signed.H c w = 0 ∧ deriv (Signed.H c) w < 0 ∧ Signed.Crossing (fun s => Signed.rho c s / 2) (w ^ 2) (b ^ 2)
+'Signed.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.exactRounding {ε d M : ℕ} {c : Signed.IJ → ℝ} {z u : ℝ} (hd : 0 < d) (hc : Signed.Small c)
+  (series : Signed.Expansion ε M c) (sign : Signed.Crossing (fun s => Signed.rho c s / 2) z u) :
+  ∃ r > Signed.slope d z,
+    ∀ᶠ (m : ℕ) in Filter.atTop,
+      let v := Signed.interp d m z fun s => Signed.rho c s / 2;
+      StrictAntiOn v (Set.Icc 0 ↑(Failure.ray r m)) ∧
+        ∃ x ∈ Set.Ioo 0 ↑(Failure.ray r m),
+          v x = 0 ∧
+            Failure.K d (Failure.deficit ε) m = ⌊x⌋₊ + 1 ∧
+              (∀ j ≤ ⌊x⌋₊, 0 ≤ Failure.signed d (Failure.deficit ε) j m) ∧
+                Failure.signed d (Failure.deficit ε) (⌊x⌋₊ + 1) m < 0
+'Signed.exactRounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.growthAndRounding {a : ℕ → ℝ} {c : Signed.IJ → ℝ} {p b l r : ℝ} {ε d M : ℕ} (hd : 0 < d) (hc : Signed.Small c)
+  (hs : Signed.Expansion ε M c) (ht : Signed.TaylorData c a) (hb : Signed.Boxes a p b l r) :
+  ∃ w ∈ Set.Ioo l r,
+    Signed.H c w = 0 ∧
+      deriv (Signed.H c) w < 0 ∧
+        Filter.Tendsto (fun m => ↑(Failure.K d (Failure.deficit ε) m) / ↑m) Filter.atTop
+            (nhds ((Real.exp (↑d * w ^ 2) - 1) / ↑d)) ∧
+          ∃ R > Signed.slope d (w ^ 2),
+            ∀ᶠ (m : ℕ) in Filter.atTop,
+              let v := Signed.interp d m (w ^ 2) fun s => Signed.rho c s / 2;
+              StrictAntiOn v (Set.Icc 0 ↑(Failure.ray R m)) ∧
+                ∃ x ∈ Set.Ioo 0 ↑(Failure.ray R m),
+                  v x = 0 ∧
+                    Failure.K d (Failure.deficit ε) m = ⌊x⌋₊ + 1 ∧
+                      (∀ j ≤ ⌊x⌋₊, 0 ≤ Failure.signed d (Failure.deficit ε) j m) ∧
+                        Failure.signed d (Failure.deficit ε) (⌊x⌋₊ + 1) m < 0
+'Signed.growthAndRounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.evenGrowth {a : ℕ → ℝ} {c : Signed.IJ → ℝ} {M : ℕ} (hc : Signed.Small c) (hs : Signed.Expansion 0 M c)
+  (ht : Signed.TaylorData c a) (hb : Signed.Boxes a 1.15 1.18 1.163688984814661234 1.163688984814661235) :
+  ∃ L,
+    2.8735525338832874 < L ∧
+      L < 2.8735525338832877 ∧ Filter.Tendsto (fun m => ↑(Failure.K 1 (Failure.deficit 0) m) / ↑m) Filter.atTop (nhds L)
+'Signed.evenGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.oddGrowth {a : ℕ → ℝ} {c : Signed.IJ → ℝ} {M : ℕ} (hc : Signed.Small c) (hs : Signed.Expansion 1 M c)
+  (ht : Signed.TaylorData c a) (hb : Signed.Boxes a 0.70 0.74 0.715911475785501279 0.715911475785501280) :
+  ∃ L,
+    0.6695084489598688 < L ∧
+      L < 0.6695084489598690 ∧ Filter.Tendsto (fun m => ↑(Failure.K 1 (Failure.deficit 1) m) / ↑m) Filter.atTop (nhds L)
+'Signed.oddGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]

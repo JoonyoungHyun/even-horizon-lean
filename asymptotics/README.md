@@ -2,7 +2,15 @@
 
 ## Verdict
 
-The exact tail equations now follow from the finite stopping definitions in Lean. The subsequent asymptotics have an analytic proof and interval checks. The main limit theorem in Lean is conditional on a signed integral representation, integrability and local sign data. There is no unconditional Lean proof of the two numerical slopes here.
+Lean proves the first two cutoff coefficients and the leading even–odd contrast from the finite Bellman equations. The numerical limits for the first negative order are still conditional in Lean. The [theorem signatures and axiom report](extension-axioms.log) show exactly what is assumed.
+
+Write pₙ for EvenProof.cutoff n and Rₙ = n(1/2 − pₙ) − √n C. With φ and Φ the standard normal density and distribution function, the positive constant C satisfies φ(2C) = C(10 − 2Φ(2C)). The new unconditional results are
+
+- √n(1/2 − pₙ) → C.
+- Rₙ → 416 C³ / φ(2C).
+- √(2m)(R₂ₘ − R₂ₘ₊₁) → 725 C / 182.
+
+The contrast determines the difference of the third coefficients if the separate expansions exist. It does not require their existence. The same scaled root supplies C in all three proofs.
 
 | Result | Evidence | Remaining input |
 |---|---|---|
@@ -12,12 +20,15 @@ The exact tail equations now follow from the finite stopping definitions in Lean
 | p₂ₘ < p₂ₘ₊₁ and Bₘ(p₂ₘ₊₁)=0 for m ≥ 50 | Odd.oddExact | None |
 | Both cutoffs converge to 1/2 | Drift, Fair.fair and oddFair | None |
 | Eventual signs Bₘ₋₄>0>Bₘ₋₅ and exact three-return equation | Blocks, Returns, Sandwich, Ratios, Increments, Parity.window, Closure.threeReturns | None. No explicit onset |
-| First-order scaling and parity | Analytic argument below, gain.py and bounds.py. Failure.first_order and Failure.jets are conditional transfer and algebra | Reflection formulas, analytic scaling, Taylor expansion |
-| Integral representation and first simple crossing | Analytic argument and density.py with Arb | Not kernel checked |
-| Limit of first negative order divided by m | Failure.cutoff_growth in Main, with Failure.transform, propagate, local_gap | Representation and LocalSign hypotheses supplied analytically below |
-| Real crossing and strict rounding | Analytic uniform beta argument. Failure.rounding and jump | Real interpolation and sign neighborhood outside Lean |
+| Closed gains and exact integral equations | Signed.gains, majority, exactOdd, exactEven | None. Even equation is eventual |
+| First two terms for the entire horizon sequence | [cutoffFirst](Extension/Leading.lean), [cutoffSecond](Extension/Horizon.lean) | None |
+| Matched parity difference | [gainRatio](Extension/GainRatio.lean), [parityGap](Extension/Pair.lean), [parityContrast](Extension/ParityContrast.lean) | None |
+| Laplace correction and all fixed orders for that correction | Signed.correction_identity, watson | None |
+| Absolute exchange, signed representation and all fixed orders for twice the cutoff deficit | Signed.absolute, exchange, stoppingLap, estimate, anyOrder | Small and Expansion for the cutoff conclusions |
+| First simple crossing from Taylor bounds | Signed.densityTail, derivativeTail, fromBoxes, certified | TaylorData and Boxes |
+| First failure, all earlier orders and exact rounding for every fixed positive stride | [growthAndRounding, evenGrowth, oddGrowth](Extension/Results.lean) | Small, Expansion, TaylorData and Boxes |
 
-Module names in the table refer to files. Lean theorem namespaces are EvenProof and Failure. See axioms.log. Only propext, Classical.choice and Quot.sound occur, and seed has no axioms. The old native bracket table is absent. The copied barrier uses decide +kernel. Central.lean is mathlib v4.19.0 Data/Nat/Choose/Central with its upstream copyright header, used via a local import. Original research files are unchanged.
+The [original audit](axioms.log) and [extension](extension-axioms.log) use only propext, Classical.choice and Quot.sound or fewer. Axiom checks alone do not discharge explicit hypotheses. The seed uses kernel evaluation. Central.lean and Extension/Wallis.lean retain their upstream Mathlib 4.19 copyright notices.
 
 ## Reproduction
 
@@ -28,7 +39,7 @@ With Lean 4.19.0 and a Python environment, from the extracted folder run
     lake exe cache get
     lake env python -B replay.py
 
-The script uses the ordered modules.txt list, recompiles into replay/, checks warnings and prints axioms, then runs the independent programs with assertions. For an existing matching mathlib environment set LEAN_PATH and optionally LEAN to the binary and run python -B replay.py. The supplied evidence comes from individual Lean compilations with the pinned toolchain, an aggregate Check.lean invocation and the three Python runs. The Lake bootstrap is a convenience for new installations. No prebuilt objects are shipped.
+The script uses the ordered modules.txt list, recompiles into replay/, checks warnings and prints axioms, then runs the independent programs with assertions. For an existing matching mathlib environment set LEAN_PATH and optionally LEAN to the binary and run python -B replay.py. The [build log](extension-build.log) combines the clean compilation batches in dependency order. Extension/Audit.lean prints the endpoint signatures and dependencies. The three independent Python programs run separately from Lean. The Lake bootstrap is a convenience for new installations. No prebuilt objects are shipped.
 
 ## How the stopping proof closes
 
@@ -111,6 +122,18 @@ For U the beta expectation, differentiation under the integral gives M Cov(f_d(X
 
 For a direct proof covering **every smaller order**, take k₀=M(r*−δ) for small fixed δ>0. Choose D strictly between x* and x_{r*−δ}. A lower envelope for f_d is a positive constant on [D,1) and −C x^(−26/d) below D. Its unnormalized integral at k₀ is positive for large M by the same endpoint estimates. For k≤k₀ the multiplier (1−x)^(k−k₀) is increasing. The new envelope integrand is at least the old one times the positive constant (1−D)^(k−k₀) on both sides of D. This proves positivity down to k=0 without a lower bound on k/M. The decreasing neighborhood contains the first integer strictly above the real zero for large M, since its width in k grows linearly. At an integral zero the signed difference is zero and does not fail. Hence K=⌊κ⌋+1 exactly. No finite Taylor truncation is licensed as an unconditional rounding algorithm.
 
+## What the new Lean proofs use
+
+The closed formulas follow by induction on the original gain recurrences and integration by parts. For y = √m(1−2p), the compactness argument and Gaussian integral limit identify every subsequential limit x. The limiting equation has derivative 5−P(x). The error estimates for the central binomial factor, the power and its integral yield √m(y−x) → 104x²/(5−P(x)). This proves the second term with C=x/√2.
+
+At the even cutoff the short odd gain divided by the central mass C(pe m,m) tends to 102/91 by the three-return identity. At the odd cutoff this gain vanishes. The mean-value theorem applied to the two finite-m kernels gives a divided difference for the normalized gain tending to 5−P(x). It follows that m(y₀−y₁) → 204x/91. The shift from 2m to 2m+1 contributes −C/2 to the horizon contrast.
+
+The correction identity uses positive shifts, Frullani integrals and the Wallis limit at integer m. The convolution proof constructs the signed series on the positive axis. The real interpolation proof divides the integrand by W(s*) raised to the order. A secant inequality and a positive interval to the left of the crossing imply strict decrease of this normalized integral up to an upper ray. Continuity and opposite signs then give a unique zero on that interval. If the zero is an integer the signed difference there vanishes, so failure is at the following integer. This argument avoids requiring a uniform differentiated saddle expansion.
+
 ## Remaining formal work
 
-The next missing lemma is the exact identity B(pay p,p,m)=z[aVₘ+b(1−Vₘ)]+LₘO(m) for m≥2 from the reflected transition columns, followed by its even analogue. Then formalize the analytic change of variables, holomorphic branch bounds and Laplace inversion, the density enclosures and their implication for LocalSign, and the differentiable real interpolation for rounding. The unconditional threeReturns theorem and the conditional cutoff_growth theorem are separate endpoints. No numerical threshold for the eventual asymptotics is claimed.
+1. [Small](Extension/Series.lean) and [Expansion](Extension/Kernels.lean) require a coefficient family bounded by 0.26·5ⁱ·(200/7)ʲ whose double series sums to twice the actual deficit for every sufficiently large m. The missing step is the analytic root on the full bidisk, its identification with the Bellman root and the quantitative Cauchy bounds. The pinned Mathlib Analysis and RingTheory sources contain local analytic inversion and power series tools. A search for Rouché and Lagrange inversion did not locate a ready-made argument for this global root count and coefficient extraction. A local inverse alone supplies no specified convergence radius. The convolution proof does not assume a Lagrange inversion formula.
+2. [TaylorData](Extension/BoxTransfer.lean) requires continuity and the value and differentiated series of H on (0,1.2], with coefficients bounded by 10⁴⁶/2ⁱ. The missing proof identifies the coefficients computed by implicit series substitution with those of the rescaled convolutions, including local uniform convergence and the complex majorant. The geometric value and derivative tails after degree 352 are kernel checked given these data.
+3. [Boxes](Extension/BoxTransfer.lean) records finite polynomial inequalities on intervals and at the two bracket endpoints. The independent Arb run checks these externally, including the exact decimal endpoints used in Lean. The coefficient generation and interval inequalities are not replayed by the kernel. The slope conversion itself uses a rational exponential remainder bound in Lean.
+
+No claim of library impossibility is intended. The analytic arguments above and the external checks supply evidence for the open inputs. The individual third and higher cutoff terms remain conditional. No explicit onset, higher-order expansion of the real failure order or eventual jump theorem is inferred from the two linear rates.

@@ -90,6 +90,10 @@ def test(odd):
     print('lower',lo,hi,min(v.lower() for v in vals).str(10))
  l,r=A(a)/100,A(b)/100
  assert H(l)>tail(0) and H(r)<-tail(0)
+ left,right=(('0.715911475785501279','0.715911475785501280') if odd else
+             ('1.163688984814661234','1.163688984814661235'))
+ assert H(A(left))>tail(0) and H(A(right)) < -tail(0)
+ print('Rates.lean endpoint signs PASS',left,right)
  for _ in range(92):
     w=(l+r)/2
     if H(w)>tail(0):l=w

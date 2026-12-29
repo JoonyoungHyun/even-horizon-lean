@@ -40,6 +40,12 @@ The witness is `cutoff`. The parameter of this function is the **actual number o
 
 The [asymptotics project](asymptotics/README.md) starts from the finite stopping rules. For every $m\ge 50$, [oddExact](asymptotics/Odd.lean) proves $p_{2m}<p_{2m+1}$ and the exact odd cutoff equation. For all sufficiently large $m$, [threeReturns](asymptotics/Closure.lean) proves that only odd returns at times 3, 5 and 7 contribute to the even cutoff equation. These proofs use only standard Lean axioms. See the [axiom report](asymptotics/axioms.log).
 
+Lean now proves the [first](asymptotics/Extension/Leading.lean) and [second](asymptotics/Extension/Horizon.lean) terms directly from the stopping problem. For a positive $C$ satisfying $\phi(2C)=C(10-2\Phi(2C))$, define $R_n=n(1/2-p_n)-C\sqrt n$. Then
+
+$$R_n\longrightarrow \frac{416C^3}{\phi(2C)},\qquad \sqrt{2m}(R_{2m}-R_{2m+1})\longrightarrow \frac{725C}{182}.$$
+
+The [parity contrast](asymptotics/Extension/ParityContrast.lean) holds without assuming separate third-order expansions. See the [theorem signatures and axiom checks](asymptotics/extension-axioms.log).
+
 For each parity $\varepsilon$, set $a_m=1/2-p_{2m+\varepsilon}$ and let $K(m)$ be the first order $k$ for which $(-1)^k\Delta^k a_m<0$. The analytic argument and [interval checks](asymptotics/density.log) give the following limits per index $m$.
 
 | Horizon | Limit of $K(m)/m$, rounded |
@@ -47,7 +53,7 @@ For each parity $\varepsilon$, set $a_m=1/2-p_{2m+\varepsilon}$ and let $K(m)$ b
 | $2m$ | 2.8735525338832875 |
 | $2m+1$ | 0.6695084489598689 |
 
-**The numerical limits are conditional in Lean.** [Failure.cutoff_growth](asymptotics/Main.lean) proves the limit given the signed integral representation, integrability and local sign bounds. The [audit](asymptotics/README.md) explains those inputs and the remaining formal work.
+**The numerical limits are conditional in Lean.** [Results.lean](asymptotics/Extension/Results.lean) derives the limits and the strict rounding rule from a bounded cutoff expansion, Taylor data for the signed density and polynomial sign bounds. The [audit](asymptotics/README.md#remaining-formal-work) identifies the remaining hypotheses and the external interval checks.
 
 Run the [separate reproduction steps](asymptotics/README.md#reproduction) from `asymptotics/`. The root build below covers the original convergence and ordering proofs.
 
