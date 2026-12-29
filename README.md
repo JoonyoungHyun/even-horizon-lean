@@ -53,7 +53,7 @@ For each parity $\varepsilon$, set $a_m=1/2-p_{2m+\varepsilon}$ and let $K(m)$ b
 | $2m$ | 2.8735525338832875 |
 | $2m+1$ | 0.6695084489598689 |
 
-**The numerical limits are conditional in Lean.** [Results.lean](asymptotics/Extension/Results.lean) derives the limits and the strict rounding rule from a bounded cutoff expansion, Taylor data for the signed density and polynomial sign bounds. The [audit](asymptotics/README.md#remaining-formal-work) identifies the remaining hypotheses and the external interval checks.
+**The numerical limits and exact rounding remain conditional in Lean.** The [new proofs](asymptotics/Extension/Integrated.lean) establish the first negative order and strict rounding for every fixed positive stride under explicit hypotheses. Lean now checks the polynomial signs over whole intervals. The [remaining work](asymptotics/README.md#remaining-formal-work) is to construct the analytic extensions and certify that the true density coefficients lie in the checked intervals.
 
 Run the [separate reproduction steps](asymptotics/README.md#reproduction) from `asymptotics/`. The root build below covers the original convergence and ordering proofs.
 

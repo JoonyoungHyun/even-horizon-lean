@@ -2,7 +2,7 @@
 
 ## Verdict
 
-Lean proves the first two cutoff coefficients and the leading even–odd contrast from the finite Bellman equations. The numerical limits for the first negative order are still conditional in Lean. The [theorem signatures and axiom report](extension-axioms.log) show exactly what is assumed.
+Lean proves the first two cutoff coefficients and the leading even–odd contrast from the finite Bellman equations. The numerical limits for the first negative order are still conditional in Lean. The [latest theorem signatures](continuation-axioms.log) record the remaining analytic and coefficient hypotheses.
 
 Write pₙ for EvenProof.cutoff n and Rₙ = n(1/2 − pₙ) − √n C. With φ and Φ the standard normal density and distribution function, the positive constant C satisfies φ(2C) = C(10 − 2Φ(2C)). The new unconditional results are
 
@@ -25,10 +25,13 @@ The contrast determines the difference of the third coefficients if the separate
 | Matched parity difference | [gainRatio](Extension/GainRatio.lean), [parityGap](Extension/Pair.lean), [parityContrast](Extension/ParityContrast.lean) | None |
 | Laplace correction and all fixed orders for that correction | Signed.correction_identity, watson | None |
 | Absolute exchange, signed representation and all fixed orders for twice the cutoff deficit | Signed.absolute, exchange, stoppingLap, estimate, anyOrder | Small and Expansion for the cutoff conclusions |
-| First simple crossing from Taylor bounds | Signed.densityTail, derivativeTail, fromBoxes, certified | TaylorData and Boxes |
-| First failure, all earlier orders and exact rounding for every fixed positive stride | [growthAndRounding, evenGrowth, oddGrowth](Extension/Results.lean) | Small, Expansion, TaylorData and Boxes |
+| Real scaled residual, including all three return corrections | [Scaled.fixedFormula](Extension/RealMap.lean) | None |
+| Unique simple root, joint analyticity and double series | [simpleFixed](Extension/Simple.lean), [Control.joint](Extension/UniformDisk.lean), [rootSeries](Extension/Branch.lean) | Holomorphic extension of the real map with a boundary bound |
+| Polynomial signs on intervals and at bracket endpoints | [oddBoxes and evenBoxes](Extension/Checks.lean) | For any coefficients in the specified integer boxes |
+| First simple crossing | regularTaylor, fromBoxes, certified | Holomorphic density extension, majorant and coefficient enclosures |
+| Both numerical growth rates, nonnegativity before failure and strict rounding | [bothRates](Extension/Transfer.lean), [growth](Extension/Integrated.lean) | Continuation and Fits for each parity |
 
-The [original audit](axioms.log) and [extension](extension-axioms.log) use only propext, Classical.choice and Quot.sound or fewer. Axiom checks alone do not discharge explicit hypotheses. The seed uses kernel evaluation. Central.lean and Extension/Wallis.lean retain their upstream Mathlib 4.19 copyright notices.
+The [original audit](axioms.log), [extension](extension-axioms.log) and [continuation audit](continuation-axioms.log) use only propext, Classical.choice and Quot.sound or fewer. Axiom checks alone do not discharge explicit hypotheses. The seed uses kernel evaluation. Central.lean and Extension/Wallis.lean retain their upstream Mathlib 4.19 copyright notices.
 
 ## Reproduction
 
@@ -39,7 +42,7 @@ With Lean 4.19.0 and a Python environment, from the extracted folder run
     lake exe cache get
     lake env python -B replay.py
 
-The script uses the ordered modules.txt list, recompiles into replay/, checks warnings and prints axioms, then runs the independent programs with assertions. For an existing matching mathlib environment set LEAN_PATH and optionally LEAN to the binary and run python -B replay.py. The [build log](extension-build.log) combines the clean compilation batches in dependency order. Extension/Audit.lean prints the endpoint signatures and dependencies. The three independent Python programs run separately from Lean. The Lake bootstrap is a convenience for new installations. No prebuilt objects are shipped.
+The script uses the ordered modules.txt list, recompiles into replay/, checks warnings and prints axioms, then runs the independent programs with assertions. For an existing matching mathlib environment set LEAN_PATH and optionally LEAN to the binary and run python -B replay.py. The [first build log](extension-build.log) covers 91 modules. The [continuation log](continuation-build.log) covers 28 additional modules recompiled against those dependencies. Extension/ContinuationAudit.lean prints the updated assumptions, theorem signatures and dependencies. The three independent Python programs run separately from Lean. The Lake bootstrap is a convenience for new installations. No prebuilt objects are shipped.
 
 ## How the stopping proof closes
 
@@ -130,10 +133,22 @@ At the even cutoff the short odd gain divided by the central mass C(pe m,m) tend
 
 The correction identity uses positive shifts, Frullani integrals and the Wallis limit at integer m. The convolution proof constructs the signed series on the positive axis. The real interpolation proof divides the integrand by W(s*) raised to the order. A secant inequality and a positive interval to the left of the crossing imply strict decrease of this normalized integral up to an upper ray. Continuity and opposite signs then give a unique zero on that interval. If the zero is an integer the signed difference there vanishes, so failure is at the following integer. This argument avoids requiring a uniform differentiated saddle expansion.
 
+## What changed in the continuation proof
+
+The proof starts from the [scaled mass and vote integral](Extension/Parameters.lean). [Recede](Extension/Recede.lean) reconstructs shifted masses and votes exactly. For t=1/√m and x=√m(1−2p), the resulting fixed-point expression equals x minus the original Bellman residual divided by its normalization. The actual roots eventually satisfy |x|<0.26.
+
+For a holomorphic map taking the boundary of the root disk strictly inside, [Existence](Extension/Existence.lean) proves existence by applying the maximum modulus principle to a quotient that would be holomorphic if there were no fixed point. A second quotient based on the disk automorphism gives uniqueness and derivative norm below one. The [implicit-function proof](Extension/Implicit.lean) inverts the triangular map (p,x) ↦ (p,x−F(p,x)). Compactness extends the strict boundary control to nearby parameters. [Cauchy estimates](Extension/Cauchy.lean) in both variables then yield the series and its coefficient bound. This avoids a separate invocation of Rouché’s theorem.
+
+For the density, [scaledKernel](Extension/ScaledKernel.lean) proves a real positive-axis convolution majorant with factor (1/4)ʲ. [regularTaylor](Extension/RegularDensity.lean) and [Values.taylor](Extension/Differentiate.lean) derive the coefficient bounds, continuity and differentiated series from the complex extension hypotheses. The scalar estimates in [Majorants](Extension/Majorants.lean) are kernel checked. Applying those estimates to the specific complex functions remains open.
+
+The [integer Horner proof](Extension/Horner.lean) allows an error of 10⁻⁶⁵ in each of 353 coefficients per parity. It bounds the polynomial or its negative, and uses −w times the derivative for the decreasing intervals. The 12 [integer inequalities](Extension/Numerals.lean) use kernel evaluation. They cover all intermediate real arguments, including the two narrow brackets. The [Arb replay](density.py) independently regenerates both tables and checks all 706 coefficient enclosures against its series computation.
+
 ## Remaining formal work
 
-1. [Small](Extension/Series.lean) and [Expansion](Extension/Kernels.lean) require a coefficient family bounded by 0.26·5ⁱ·(200/7)ʲ whose double series sums to twice the actual deficit for every sufficiently large m. The missing step is the analytic root on the full bidisk, its identification with the Bellman root and the quantitative Cauchy bounds. The pinned Mathlib Analysis and RingTheory sources contain local analytic inversion and power series tools. A search for Rouché and Lagrange inversion did not locate a ready-made argument for this global root count and coefficient extraction. A local inverse alone supplies no specified convergence radius. The convolution proof does not assume a Lagrange inversion formula.
-2. [TaylorData](Extension/BoxTransfer.lean) requires continuity and the value and differentiated series of H on (0,1.2], with coefficients bounded by 10⁴⁶/2ⁱ. The missing proof identifies the coefficients computed by implicit series substitution with those of the rescaled convolutions, including local uniform convergence and the complex majorant. The geometric value and derivative tails after degree 352 are kernel checked given these data.
-3. [Boxes](Extension/BoxTransfer.lean) records finite polynomial inequalities on intervals and at the two bracket endpoints. The independent Arb run checks these externally, including the exact decimal endpoints used in Lean. The coefficient generation and interval inequalities are not replayed by the kernel. The slope conversion itself uses a rational exponential remainder bound in Lean.
+The [transfer theorem](Extension/Transfer.lean) still requires witnesses F and G for each parity. Its assumptions are explicit in [Continuation and Fits](continuation-axioms.log). Three steps remain.
 
-No claim of library impossibility is intended. The analytic arguments above and the external checks supply evidence for the open inputs. The individual third and higher cutoff terms remain conditional. No explicit onset, higher-order expansion of the real failure order or eventual jump theorem is inferred from the two linear rates.
+1. Construct F extending the concrete [Scaled.fixed](Extension/RealMap.lean) on the real parameter range. Prove joint analyticity on the specified closed polydisk, including the removable singularity at t=0, and the stated boundary inequality for |x|=0.26.
+2. Construct G extending the regularized signed density H, prove the real trace identity on 0<w<1.5, complex differentiability on the closed disk of radius 2 and the boundary majorant. The positive-axis kernel estimate alone does not imply the complex bound.
+3. Prove that the first 353 real Cauchy coefficients of each G lie within 10⁻⁶⁵ of the corresponding scaled integers. This includes the formal link between the implicit-series calculation and the convolution coefficients. The external Arb run checks its computed enclosures. The kernel checks the subsequent polynomial inequalities.
+
+No missing-library impossibility is asserted. Neither the rate theorem nor the rounding theorem is unconditional yet. No explicit onset or eventual jump theorem is inferred from these bounds.

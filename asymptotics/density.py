@@ -83,6 +83,18 @@ def test(odd):
     assert ans.prec==ctx.cap
     C.extend(ans[j] for j in range(len(C),ctx.cap))
  H=P([z*scale**j/(A(j+1)/2).gamma() for j,z in enumerate(C)])
+ # Recompute the integer certificate inputs using Arb, outside the Lean kernel.
+ from pathlib import Path
+ name='Odd' if odd else 'Even'
+ out=[]
+ for i in range(N+1):
+    v=H[i]*10**65
+    x=int(v.mid().floor().unique_fmpz())
+    assert abs(v-x)<1
+    out.append(str(x))
+ data="import Extension.Horner\nnamespace Signed\ndef table"+name+" : List ℤ := [\n  "+",\n  ".join(out)+"]\nend Signed\n"
+ assert (Path(__file__).parent/'Extension'/('Table'+name+'.lean')).read_text(encoding='utf8')==data
+ print('Arb coefficient intervals inside Lean input boxes PASS',len(out))
  a,b=(70,74) if odd else (115,118)
  for lo,hi,Q,idx in [(0,a,H,0),(a,b,-H.derivative(),1)]:
     vals=[Q(A(A(2*j+1)/200,A(1)/200))-tail(idx) for j in range(lo,hi)]

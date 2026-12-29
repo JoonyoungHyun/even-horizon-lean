@@ -1,0 +1,186 @@
+Extension/Horner
+'Signed.horner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/TableOdd
+Extension/TableEven
+Extension/Numerals
+'Signed.oddBox0' depends on axioms: [propext]
+'Signed.oddBox1' depends on axioms: [propext]
+'Signed.oddBox2' depends on axioms: [propext]
+'Signed.oddBox3' depends on axioms: [propext]
+'Signed.oddBox4' depends on axioms: [propext]
+'Signed.oddBox5' depends on axioms: [propext]
+'Signed.oddBox6' depends on axioms: [propext]
+'Signed.oddBox7' depends on axioms: [propext]
+'Signed.evenBox0' depends on axioms: [propext]
+'Signed.evenBox1' depends on axioms: [propext]
+'Signed.evenBox2' depends on axioms: [propext]
+'Signed.evenBox3' depends on axioms: [propext]
+Extension/Signs
+'Signed.derNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Checks
+'Signed.oddBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.evenBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Differentiate
+'Signed.Values.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Disk
+'Signed.diskLess' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Existence
+'Signed.fixedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Simple
+'Signed.simpleFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Cauchy
+'Signed.ccSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Bidisk
+'Signed.cauchyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.jointSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Entry
+'Signed.enters' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Branch
+'Signed.rootSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/RegularDensity
+'Signed.regularTaylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Slices
+'Signed.Joint.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Triangle
+'Signed.triInvertible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Implicit
+'Signed.implicitRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/UniformDisk
+'Signed.Control.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Integrated
+'Signed.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.rate0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.rate1' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Majorants
+'Signed.Majorant.constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Majorant.leadBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Majorant.majorBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Parameters
+'Signed.Scaled.param' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Recede
+'Signed.Scaled.shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/RealMap
+'Signed.Scaled.fixedFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Signed.Scaled.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/KernelBound
+'Signed.kernelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ScaledKernel
+'Signed.scaledKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/Transfer
+'Signed.bothRates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Extension/ContinuationAudit
+structure Signed.Continuation (e : ℕ) (F : Map3) (G : ℂ → ℂ) : Prop
+number of parameters: 3
+fields:
+  Signed.Continuation.realMap : Scaled.Extends e F
+  Signed.Continuation.analytic : ∀ (z g : ℂ),
+      ‖z‖ ≤ 1 / 5 → ‖g‖ ≤ 7 / 200 → ∀ (x : ℂ), ‖x‖ ≤ 0.26 → AnalyticAt ℂ (flatten F) ((z, g), x)
+  Signed.Continuation.edge : ∀ (z g : ℂ),
+      ‖z‖ ≤ 1 / 5 →
+        ‖g‖ ≤ 7 / 200 →
+          ∀ (x : ℂ), ‖x‖ = 0.26 → Majorant.lead * ‖F z g x‖ ≤ 0.26 * if e = 1 then Majorant.B + 0.202 else Majorant.even
+  Signed.Continuation.disk : DifferentiableOn ℂ G (Metric.closedBall 0 2)
+  Signed.Continuation.major : ∀ (z : ℂ), ‖z‖ = 2 → ‖G z‖ ≤ Majorant.major
+  Signed.Continuation.trace : ∀ w ∈ Set.Ioo 0 (3 / 2), (G ↑w).re = Signed.H (coeffs (rootY F)) w
+constructor:
+  Signed.Continuation.mk {e : ℕ} {F : Map3} {G : ℂ → ℂ} (realMap : Scaled.Extends e F)
+    (analytic : ∀ (z g : ℂ), ‖z‖ ≤ 1 / 5 → ‖g‖ ≤ 7 / 200 → ∀ (x : ℂ), ‖x‖ ≤ 0.26 → AnalyticAt ℂ (flatten F) ((z, g), x))
+    (edge :
+      ∀ (z g : ℂ),
+        ‖z‖ ≤ 1 / 5 →
+          ‖g‖ ≤ 7 / 200 →
+            ∀ (x : ℂ),
+              ‖x‖ = 0.26 → Majorant.lead * ‖F z g x‖ ≤ 0.26 * if e = 1 then Majorant.B + 0.202 else Majorant.even)
+    (disk : DifferentiableOn ℂ G (Metric.closedBall 0 2)) (major : ∀ (z : ℂ), ‖z‖ = 2 → ‖G z‖ ≤ Majorant.major)
+    (trace : ∀ w ∈ Set.Ioo 0 (3 / 2), (G ↑w).re = Signed.H (coeffs (rootY F)) w) : Continuation e F G
+def Signed.Scaled.Extends : ℕ → Map3 → Prop :=
+fun e F => ∀ (s g x : ℝ), 0 < s → s < 1 / 5 → 0 ≤ g → g < 7 / 200 → |x| < 0.26 → F ↑s ↑g ↑x = ↑(Scaled.fixed e s g x)
+def Signed.Fits : (ℕ → ℝ) → List ℤ → Prop :=
+fun a bs => ∀ j < bs.length, |↑S * a j - ↑(bs[j]?.getD 0)| ≤ 1
+structure Signed.Inputs (e : ℕ) (F : Map3) (G : ℂ → ℂ) : Prop
+number of parameters: 3
+fields:
+  Signed.Inputs.control : Control F
+  Signed.Inputs.link : RealLink e F
+  Signed.Inputs.density : ExtensionH (coeffs (rootY F)) G
+  Signed.Inputs.coeff : Fits (realCoeff G) (table e)
+constructor:
+  Signed.Inputs.mk {e : ℕ} {F : Map3} {G : ℂ → ℂ} (control : Control F) (link : RealLink e F)
+    (density : ExtensionH (coeffs (rootY F)) G) (coeff : Fits (realCoeff G) (table e)) : Inputs e F G
+Signed.Scaled.fixedFormula {p : ℝ} (l : 0.49 ≤ p) (h : p < 1 / 2) (e : ℕ) {m : ℕ} (hm : 4 ≤ m) :
+  let x := √↑m * bias p;
+  Scaled.fixed e (t ↑m) (corr ↑m) x = x - balance e m p / Scaled.normal e p (t ↑m)
+'Signed.Scaled.fixedFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Scaled.link {F : Map3} {e : ℕ} (h : Scaled.Extends e F) : RealLink e F
+'Signed.Scaled.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.fixedExists {R : ℝ} {f : ℂ → ℂ} (p : 0 < R) (d : DifferentiableOn ℂ f (Metric.closedBall 0 R))
+  (k : ∀ (z : ℂ), ‖z‖ = R → ‖f z‖ ≤ 0.96 * R) : ∃ a ∈ Metric.closedBall 0 R, f a = a
+'Signed.fixedExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.simpleFixed {R : ℝ} {f : ℂ → ℂ} (p : 0 < R) (d : DifferentiableOn ℂ f (Metric.closedBall 0 R))
+  (k : ∀ (z : ℂ), ‖z‖ = R → ‖f z‖ ≤ 0.96 * R) :
+  ∃ a, ‖a‖ < R ∧ f a = a ∧ ‖deriv f a‖ < 1 ∧ ∀ (b : ℂ), ‖b‖ ≤ R → f b = b → b = a
+'Signed.simpleFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.implicitRoot {F : P3 → ℂ} {Y : P2 → ℂ} {p : P2} (h : AnalyticAt ℂ F (p, Y p))
+  (d : ‖deriv (fun w => F (p, w)) (Y p)‖ < 1) (q : F (p, Y p) = Y p) (l : ‖Y p‖ < 0.26)
+  (u : ∀ᶠ (r : P2) in nhds p, ∀ (x : ℂ), ‖x‖ < 0.26 → F (r, x) = x → x = Y r) : AnalyticAt ℂ Y p
+'Signed.implicitRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Control.joint {F : Map3} (h : Control F) : Joint (rootY F)
+'Signed.Control.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Joint.slices {Y : ℂ → ℂ → ℂ} (h : Joint Y) : Slices Y
+'Signed.Joint.slices' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.cauchyBound {Y : ℂ → ℂ → ℂ} (b : ∀ (z g : ℂ), ‖z‖ ≤ 1 / 5 → ‖g‖ ≤ 7 / 200 → ‖Y z g‖ ≤ 0.26) :
+  Signed.Small (coeffs Y)
+'Signed.cauchyBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.jointSum {Y : ℂ → ℂ → ℂ} (h : Slices Y) (b : Signed.Small (coeffs Y)) {x v : ℝ} (hx : 0 ≤ x) (lx : x < 1 / 5)
+  (hv : 0 ≤ v) (lv : v < 7 / 200) : HasSum (fun n => coeffs Y n * term x v n) (x * (Y ↑x ↑v).re)
+'Signed.jointSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.rootSeries {e : ℕ} {F : Map3} (he : e ≤ 1) (d : DiskMap F) (r : RealLink e F) (s : Slices (rootY F)) :
+  Signed.Small (coeffs (rootY F)) ∧ ∃ M, Expansion e M (coeffs (rootY F))
+'Signed.rootSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.kernelBound (i j : ℕ) {s : ℝ} (p : 0 < s) : K i j s ≤ (1 / 4) ^ j * power ((↑i + 1) / 2 + ↑j) s
+'Signed.kernelBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.scaledKernel (i j : ℕ) {w : ℝ} (p : 0 < w) :
+  w * K i j (w ^ 2) ≤ (1 / 4) ^ j * w ^ (i + 2 * j) / Real.Gamma ((↑i + 1) / 2 + ↑j)
+'Signed.scaledKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Values.taylor {c : IJ → ℝ} {a : ℕ → ℝ} (v : Values c a) : TaylorData c a
+'Signed.Values.taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.regularTaylor {c : IJ → ℝ} {G : ℂ → ℂ} (h : ExtensionH c G) : TaylorData c (realCoeff G)
+'Signed.regularTaylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.horner {a : ℕ → ℝ} {l r : ℤ} {w : ℝ} (mode : ℕ) (h : ↑l ≤ ↑D * w) (k : ↑D * w ≤ ↑r) (p : 0 ≤ w) (bs : List ℤ)
+  (i : ℕ) (b : ∀ j < bs.length, |↑S * a (i + j) - ↑(bs[j]?.getD 0)| ≤ 1) :
+  ↑(lower mode l r i bs) ≤ ↑S * ∑ j ∈ Finset.range bs.length, ↑(weight mode (i + j)) * a (i + j) * w ^ j
+'Signed.horner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.oddBoxes {a : ℕ → ℝ} (fit : Fits a tableOdd) : Boxes a 0.7 0.74 0.715911475785501279 0.715911475785501280
+'Signed.oddBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.evenBoxes {a : ℕ → ℝ} (fit : Fits a tableEven) : Boxes a 1.15 1.18 1.163688984814661234 1.163688984814661235
+'Signed.evenBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.Continuation.inputs {e : ℕ} {F : Map3} {G : ℂ → ℂ} (d : Continuation e F G) (h : Fits (realCoeff G) (table e)) :
+  Inputs e F G
+'Signed.Continuation.inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.growth {e d : ℕ} {F : Map3} {G : ℂ → ℂ} (he : e ≤ 1) (hd : 0 < d) (q : Inputs e F G) :
+  ∃ w ∈ Set.Ioo (lo e) (hi e),
+    Signed.H (coeffs (rootY F)) w = 0 ∧
+      deriv (Signed.H (coeffs (rootY F))) w < 0 ∧
+        Filter.Tendsto (fun m => ↑(Failure.K d (Failure.deficit e) m) / ↑m) Filter.atTop
+            (nhds ((Real.exp (↑d * w ^ 2) - 1) / ↑d)) ∧
+          ∃ R > Signed.slope d (w ^ 2),
+            ∀ᶠ (m : ℕ) in Filter.atTop,
+              let v := interp d m (w ^ 2) fun s => rho (coeffs (rootY F)) s / 2;
+              StrictAntiOn v (Set.Icc 0 ↑(Failure.ray R m)) ∧
+                ∃ x ∈ Set.Ioo 0 ↑(Failure.ray R m),
+                  v x = 0 ∧
+                    Failure.K d (Failure.deficit e) m = ⌊x⌋₊ + 1 ∧
+                      (∀ j ≤ ⌊x⌋₊, 0 ≤ Failure.signed d (Failure.deficit e) j m) ∧
+                        Failure.signed d (Failure.deficit e) (⌊x⌋₊ + 1) m < 0
+'Signed.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+Signed.bothRates {F₀ F₁ : Map3} {G₀ G₁ : ℂ → ℂ} (d₀ : Continuation 0 F₀ G₀) (d₁ : Continuation 1 F₁ G₁)
+  (h₀ : Fits (realCoeff G₀) tableEven) (h₁ : Fits (realCoeff G₁) tableOdd) :
+  (∃ L,
+      2.8735525338832874 < L ∧
+        L < 2.8735525338832877 ∧
+          Filter.Tendsto (fun m => ↑(Failure.K 1 (Failure.deficit 0) m) / ↑m) Filter.atTop (nhds L)) ∧
+    ∃ L,
+      0.6695084489598688 < L ∧
+        L < 0.6695084489598690 ∧
+          Filter.Tendsto (fun m => ↑(Failure.K 1 (Failure.deficit 1) m) / ↑m) Filter.atTop (nhds L)
+'Signed.bothRates' depends on axioms: [propext, Classical.choice, Quot.sound]
